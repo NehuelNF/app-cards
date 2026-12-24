@@ -1,7 +1,7 @@
 # Contexto General del Proyecto
 
-> **Estado:** Fase 0 completada — Listo para iniciar Fase 1 (Diseño Visual y Prototipo Navegable)  
-> **Nombre del proyecto:** *Por definir* (provisional: `app_cards` / App Cards)  
+> **Estado:** Rediseño **Entre Dos** aplicado (Fases 0, 1 y 2 completas) — Listo para definir arquitectura de datos (sin BD / híbrida / Firebase) y avanzar a Fase 3  
+> **Nombre del proyecto:** *Provisional:* **Entre Dos** (`entre dos.` — *Una pregunta. Mil conversaciones.*)  
 > **Plataforma inicial:** Android (MVP enfocado exclusivamente en Android)  
 > **Stack principal:** Flutter + Firebase + RevenueCat
 
@@ -26,25 +26,25 @@ El objetivo es ofrecer una experiencia **sin fricción**, visualmente divertida,
 | **Modelo gratuito** | Permite probar la app hasta un **límite configurable de preguntas gratuitas** (valor tentativo inicial: `17`, editable desde backend sin actualizar la app). Al llegar al límite o tocar una categoría bloqueada, muestra el Paywall. |
 | **Monetización** | **Suscripciones** para desbloquear todas las categorías y el catálogo completo de preguntas. |
 | **Plataforma MVP** | Lanzamiento enfocado en **Android**; durante el desarrollo se habilita **Web (Chrome)** para previsualizar en el navegador sin usar emuladores. |
-| **Estilo visual** | **Cartoon, animado, romántico y llamativo.** |
+| **Estilo visual** | **Romanticismo contemporáneo, cálido, íntimo y nocturno** (juego de cartas físico elegante, según especificación *Entre Dos*). |
 
 ---
 
-## 3. Identidad Visual y Experiencia de Usuario (UX/UI)
+## 3. Identidad Visual y Experiencia de Usuario (UX/UI — Entre Dos)
 
-La interfaz busca transmitir cercanía, dinamismo y un toque lúdico (referencia de sensación: apps tipo *Duolingo* o juegos casuales modernos adaptados a una estética romántica).
+La interfaz busca sentirse como un **juego de cartas físico elegante**, cálido, íntimo y nocturno, priorizando la conversación presencial y la lectura cómoda a 60–100 cm de distancia.
 
-- **Estilo gráfico:**
-  - Ilustraciones y recursos estilo *cartoon* con formas suaves y expresivas.
-  - Tarjetas y botones con efecto táctil/3D ligero (bordes bien redondeados, sombras sólidas o borde inferior acentuado que se "hunde" al presionar).
-  - Paleta cálida y vibrante con colores distintivos por categoría (rosa coral, rojo suave, lavanda, turquesa, amarillo cálido sobre fondos limpios que prioricen la legibilidad de la pregunta).
+- **Paleta cromática:**
+  - Ciruela noche (`#241D2B`) fondo principal, Vino profundo (`#623447`) tarjeta principal, Superficie secundaria (`#3D3042`) listas y ajustes.
+  - Rosa vínculo (`#F3B9C2`) acciones principales (con texto ciruela), Marfil (`#FFF7F2`) texto principal, Texto secundario (`#D5BDCC`), Lavanda (`#B9A7DC`) acentos y Dorado Premium (`#E9C783`) suscripción y bloqueos.
 - **Tipografía:**
-  - Títulos expresivos y redondeados (ej. `Fredoka` o `Baloo 2` vía `google_fonts`).
-  - Cuerpo de preguntas muy legible y amigable (ej. `Nunito` o `Quicksand`).
-- **Animaciones y micro-interacciones:**
-  - **Lottie / Rive** para splash animado, íconos de categorías, corazones al marcar favorita, candados/coronas en contenido premium y celebración al completar un mazo.
-  - Física fluida al arrastrar y soltar tarjetas (rotación sutil, feedback visual en el borde).
-  - **Feedback háptico** (`HapticFeedback`) y efectos de sonido suaves (desactivables desde ajustes).
+  - `Fraunces` (Semibold, 29–33 sp) para las preguntas principales y marca `entre dos.`.
+  - `Plus Jakarta Sans` para títulos, navegación y botones.
+  - `Nunito Sans` para descripciones y metadatos.
+- **Interacción y accesibilidad presencial:**
+  - Tarjetas apiladas (3 niveles visibles), rotación máxima de 8°, sombra creciente al arrastrar y ambos sentidos avanzan.
+  - Controles inferiores (`Anterior`, `Siguiente` destacado, `Mezclar` solo pendientes), objetivos táctiles mínimos de `48×48 dp`.
+  - **Modo lectura tranquila** (desactiva animaciones y sonidos), **Modo mesa** (texto ampliado y menos distracciones), confirmación `+18` y respeto por `disableAnimations`.
 
 ---
 

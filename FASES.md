@@ -15,8 +15,8 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | Fase | Nombre | Estado | Progreso | Entregable Principal |
 | :--- | :--- | :--- | :---: | :--- |
 | **Fase 0** | Definición y Preparación del Entorno | ✅ Completada | 100% | Documentación + Flutter instalado + Proyecto base corriendo en navegador |
-| **Fase 1** | Diseño Visual (Cartoon) y Prototipo Navegable | ⏳ Pendiente | 0% | UI completa navegable con datos de prueba |
-| **Fase 2** | Experiencia Core: Mazo Deslizable y Animaciones | ⏳ Pendiente | 0% | Swipe fluido, animaciones, favoritas y háptica funcionando |
+| **Fase 1** | Diseño Visual (**Entre Dos**) y Prototipo Navegable | ✅ Completada | 100% | UI nocturna/íntima completa navegable con datos de prueba |
+| **Fase 2** | Experiencia Core: Mazo Deslizable y Animaciones | ✅ Completada | 100% | Swipe fluido, animaciones, favoritas y háptica funcionando |
 | **Fase 3** | Integración con Firebase (Firestore + Offline + Auth Anónima) | ⏳ Pendiente | 0% | Datos reales desde nube, modo offline y carga masiva de preguntas |
 | **Fase 4** | Límite Gratuito, Login Diferido y Suscripciones | ⏳ Pendiente | 0% | Paywall, Google Sign-In con vinculación y RevenueCat en pruebas |
 | **Fase 5** | Branding Final, Contenido Completo y QA | ⏳ Pendiente | 0% | Nombre/ícono final, catálogo completo y pruebas en dispositivos |
@@ -47,12 +47,12 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 **Objetivo:** Construir la identidad visual cartoon/romántica y todas las pantallas principales conectadas entre sí usando datos locales de prueba (*mock data*).
 
 **Tareas:**
-- [ ] Crear sistema de diseño (`AppTheme`): paleta de colores vibrante por categoría, tipografías redondeadas (`Fredoka` + `Nunito`), sombras y estilos de tarjetas.
-- [ ] Construir componentes reutilizables estilo cartoon (botones 3D presionables, tarjetas de categoría, badges de "Premium" / candado, barra de progreso gratuito).
-- [ ] Configurar navegación con `go_router` (Splash, Home, Mazo de preguntas, Favoritas, Paywall, Ajustes).
-- [ ] Implementar pantalla de **Home (Categorías)** con categorías abiertas y bloqueadas visualmente.
-- [ ] Implementar pantalla de **Ajustes** (estructura base + toggles de sonido y vibración con `shared_preferences`).
-- [ ] Crear repositorio *mock* con categorías y preguntas de ejemplo para probar la experiencia rápido.
+- [x] Crear sistema de diseño (`AppTheme`, `AppColors`): paleta de colores vibrante por categoría, tipografías redondeadas (`Fredoka` + `Nunito`), sombras y estilos de tarjetas.
+- [x] Construir componentes reutilizables estilo cartoon (`CartoonButton`, `CartoonIconButton`, `CartoonCard`, `PremiumBadge`, `FreeQuotaBanner`, `MobileViewportShell`).
+- [x] Configurar navegación con `go_router` (Splash, Home, Mazo de preguntas, Favoritas, Paywall, Ajustes).
+- [x] Implementar pantalla de **Home (Categorías)** con categorías abiertas y bloqueadas visualmente.
+- [x] Implementar pantalla de **Ajustes** (estructura base + toggles de sonido y vibración con `shared_preferences`).
+- [x] Crear repositorio *mock* con categorías y preguntas de ejemplo para probar la experiencia rápido.
 
 **Qué se espera al terminar:**
 - App navegable de punta a punta con la estética cartoon, romántica y llamativa ya palpable en pantalla.
@@ -63,12 +63,12 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 **Objetivo:** Pulir el corazón de la app: deslizar preguntas con fluidez, sensaciones táctiles y animaciones que la hagan memorable.
 
 **Tareas:**
-- [ ] Implementar mazo de tarjetas deslizables con `flutter_card_swiper` (inclinación, gestos izquierda/derecha suaves, tarjetas apiladas detrás).
-- [ ] Agregar barra de acciones del mazo: **Volver** (deshacer swipe), **Favorita** (corazón animado), **Mezclar** (shuffle).
-- [ ] Agregar feedback háptico (`HapticFeedback`) y soporte opcional de efectos de sonido al deslizar y marcar favoritas.
-- [ ] Integrar animaciones **Lottie** (splash, corazón de favorita, fin de mazo, detalles en categorías).
-- [ ] Implementar pantalla de **Fin de mazo** (reiniciar categoría o volver a categorías).
-- [ ] Implementar pantalla de **Favoritas** conectada al estado local (ver, deslizar o quitar favoritas).
+- [x] Implementar mazo de tarjetas deslizables con `flutter_card_swiper` (inclinación, gestos izquierda/derecha suaves, tarjetas apiladas detrás y sello dinámico al arrastrar).
+- [x] Agregar barra de acciones del mazo: **Volver** (deshacer swipe), **Favorita** (corazón animado), **Mezclar** (shuffle).
+- [x] Agregar feedback háptico (`HapticFeedback`) y efectos de sonido locales (`.wav` con `audioplayers`) respetando Ajustes.
+- [x] Integrar animaciones **Lottie** locales (`heart_pulse.json`, `heart_burst.json`, `celebration_stars.json`) en Splash, Favoritas y Fin de mazo.
+- [x] Implementar pantalla de **Fin de mazo** (mezclar y jugar de nuevo, repetir en orden o volver a categorías).
+- [x] Implementar pantalla de **Favoritas** persistida en `SharedPreferences` con opción de ver, quitar o deslizar como mazo propio.
 
 **Qué se espera al terminar:**
 - Una pareja ya puede usar la app en una cita con los datos de ejemplo y disfrutar una experiencia fluida, animada y divertida.
@@ -146,3 +146,6 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | 2026-12-23 | Fase 0 | Definición inicial del producto, decisiones clave, creación de `CONTEXTO.md` y `FASES.md`. |
 | 2026-12-24 | Fase 0 | Verificación de entorno e instalación de Flutter SDK `3.50.4` (stable) en `flutter_sdk/` + configuración de `PATH`. Chrome y Edge detectados para desarrollo web. |
 | 2026-12-24 | Fase 0 | Repositorio subido a GitHub (`app-cards`), proyecto base Flutter (`android,web`) creado, estructura *feature-first* + Riverpod/GoRouter/GoogleFonts/SharedPreferences configurados, `flutter analyze`, `flutter test` y `flutter build web` verificados sin errores. **Fase 0 completada.** |
+| 2026-12-24 | Fase 1 | Sistema de diseño cartoon/romántico, widgets 3D reutilizables, marco móvil para preview en Chrome, catálogo mock (6 categorías, 24 preguntas), navegación completa (`Splash`, `Home`, `Deck`, `Favoritas`, `Paywall`, `Ajustes` con `SharedPreferences`) y pruebas pasando. **Fase 1 completada.** |
+| 2026-12-24 | Fase 2 | `CardSwiper` físico izquierda/derecha con sello al arrastrar, deshacer/mezclar, `FeedbackService` (háptica + 3 sonidos `.wav`), 3 animaciones Lottie locales (`heart_pulse`, `heart_burst`, `celebration_stars`), favoritas persistidas con modo mazo deslizable, tests y build web OK. **Fase 2 completada.** |
+| 2026-12-24 | Rediseño UI/UX | Rediseño integral aplicado según especificación **Entre Dos**: paleta nocturna (`#241D2B`, `#623447`, `#F3B9C2`, `#FFF7F2`, `#E9C783`), tipografías `Fraunces` + `Plus Jakarta Sans` + `Nunito Sans`, logotipo entrelazado, 7 pantallas renovadas, *Modo lectura tranquila*, *Modo mesa*, *Deshacer* al quitar favoritas, confirmación `+18` y conteos reales. |

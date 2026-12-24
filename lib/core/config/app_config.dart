@@ -1,13 +1,13 @@
-/// Configuración base y valores por defecto de la aplicación.
-///
-/// En Fase 3/4, valores como [defaultFreeQuestionsLimit] se leerán
-/// dinámicamente desde Cloud Firestore (`config/app`).
+/// Configuración base y valores por defecto de Entre Dos.
 class AppConfig {
   const AppConfig._();
 
-  /// Nombre provisional de la app (se definirá el definitivo en Fase 5).
-  static const String appName = 'App Cards';
+  /// Nombre provisional definido en la especificación UI/UX.
+  static const String appName = 'Entre Dos';
+  static const String brandWordmark = 'entre dos.';
+  static const String tagline = 'Una pregunta. Mil conversaciones.';
+  static const String appVersion = '1.0.0';
 
-  /// Límite tentativo por defecto de preguntas gratuitas.
+  /// Límite configurable de preguntas gratuitas (ajustable más adelante).
   static const int defaultFreeQuestionsLimit = 17;
 }
