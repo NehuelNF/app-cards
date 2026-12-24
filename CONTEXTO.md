@@ -32,19 +32,13 @@ El objetivo es ofrecer una experiencia **sin fricción**, visualmente divertida,
 
 ## 3. Identidad Visual y Experiencia de Usuario (UX/UI — Entre Dos)
 
-La interfaz busca sentirse como un **juego de cartas físico elegante**, cálido, íntimo y nocturno, priorizando la conversación presencial y la lectura cómoda a 60–100 cm de distancia.
+Entre Dos recrea una cita al anochecer. La [vista previa móvil](docs/entre-dos.png) muestra el inicio y una pregunta. Las [ilustraciones](docs/ilustraciones.md) y las tipografías se incluyen en la app.
 
-- **Paleta cromática:**
-  - Ciruela noche (`#241D2B`) fondo principal, Vino profundo (`#623447`) tarjeta principal, Superficie secundaria (`#3D3042`) listas y ajustes.
-  - Rosa vínculo (`#F3B9C2`) acciones principales (con texto ciruela), Marfil (`#FFF7F2`) texto principal, Texto secundario (`#D5BDCC`), Lavanda (`#B9A7DC`) acentos y Dorado Premium (`#E9C783`) suscripción y bloqueos.
-- **Tipografía:**
-  - `Fraunces` (Semibold, 29–33 sp) para las preguntas principales y marca `entre dos.`.
-  - `Plus Jakarta Sans` para títulos, navegación y botones.
-  - `Nunito Sans` para descripciones y metadatos.
-- **Interacción y accesibilidad presencial:**
-  - Tarjetas apiladas (3 niveles visibles), rotación máxima de 8°, sombra creciente al arrastrar y ambos sentidos avanzan.
-  - Controles inferiores (`Anterior`, `Siguiente` destacado, `Mezclar` solo pendientes), objetivos táctiles mínimos de `48×48 dp`.
-  - **Modo lectura tranquila** (desactiva animaciones y sonidos), **Modo mesa** (texto ampliado y menos distracciones), confirmación `+18` y respeto por `disableAnimations`.
+- El fondo azul noche (`#101022`) combina con texto marfil (`#FFF8F1`), acciones en rosa coral (`#FFA49F`) y acentos dorados (`#FFD48D`) para Premium.
+- Fraunces identifica la marca, los encabezados y las preguntas. DM Sans se usa en controles, títulos de mazos y descripciones. Los archivos y sus licencias están en `assets/fonts/`.
+- En el móvil, la barra inferior da acceso a Inicio, Favoritas y Ajustes. En pantallas amplias la navegación pasa a la cabecera. El botón **Mazo al azar** elige entre los mazos disponibles y respeta el cupo.
+- Cada mazo conserva su ilustración y su color en el inicio, las preguntas y las favoritas. Las tarjetas se apilan en tres niveles, giran hasta 8° y avanzan al deslizar en cualquier dirección horizontal.
+- El modo mesa amplía las preguntas y oculta la ilustración. El modo lectura tranquila elimina el movimiento del mazo y los sonidos. Se mantienen los controles Anterior, Siguiente y Mezclar, los objetivos táctiles de al menos 48 dp y la confirmación de edad.
 
 ---
 
@@ -89,7 +83,7 @@ Las categorías se gestionarán dinámicamente desde Firestore, por lo que podr�
 - **Gestión de estado:** `flutter_riverpod` (limpio, escalable y testeable).
 - **Navegación:** `go_router`.
 - **Tarjetas deslizables:** `flutter_card_swiper`.
-- **Animaciones y UI:** `lottie`, `flutter_animate`, `google_fonts`.
+- **Animaciones y UI:** `lottie`, animaciones de Flutter y fuentes locales.
 - **Almacenamiento local ligero:** `shared_preferences` (preferencias de sonido/vibración y flags locales).
 
 ### Backend y Servicios (Firebase + Pagos)
@@ -111,9 +105,9 @@ lib/
 ├── core/
 │   ├── config/          # Constantes, env, configuración remota
 │   ├── router/          # Configuración de go_router
-│   ├── theme/           # Paleta cartoon, tipografías, estilos de botones/tarjetas
+│   ├── theme/           # Paleta nocturna, tipografías, estilos de botones/tarjetas
 │   ├── services/        # Firebase, RevenueCat, audio, háptica
-│   └── widgets/         # Botones cartoon 3D, badges, diálogos reutilizables
+│   └── widgets/         # Navegación, ilustraciones, botones e insignias
 └── features/
     ├── splash/          # Carga inicial y bootstrap de sesión
     ├── auth/            # Auth anónima, Google Sign-In y vinculación de cuentas

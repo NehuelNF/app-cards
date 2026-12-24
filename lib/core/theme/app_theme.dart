@@ -1,164 +1,106 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 
-/// Sistema tipográfico y de tema oficial de Entre Dos.
-/// - Plus Jakarta Sans: títulos, navegación y botones.
-/// - Nunito Sans: descripciones y metadatos.
-/// - Fraunces Semibold: preguntas principales y marca.
-class AppTheme {
-  const AppTheme._();
-
-  static const double buttonHeight = 56;
-  static const double buttonRadius = 20;
-  static const double cardRadius = 28;
-  static const double minTouchTarget = 48;
-
-  static TextStyle questionStyle({bool tableMode = false}) {
-    return GoogleFonts.fraunces(
-      fontSize: tableMode ? 33 : 29,
-      fontWeight: FontWeight.w600,
-      color: AppColors.ivory,
-      height: 1.32,
-      letterSpacing: -0.2,
-    );
-  }
-
-  static TextStyle brandWordmarkStyle({double fontSize = 36}) {
-    return GoogleFonts.fraunces(
-      fontSize: fontSize,
-      fontWeight: FontWeight.w600,
-      color: AppColors.ivory,
-      letterSpacing: -0.5,
-      height: 1.1,
-    );
-  }
+abstract final class AppTheme {
+  static TextStyle display(
+    double size, {
+    Color color = AppColors.ivory,
+    bool italic = false,
+  }) => TextStyle(
+    fontFamily: 'Fraunces',
+    fontSize: size,
+    fontWeight: FontWeight.w500,
+    fontStyle: italic ? FontStyle.italic : FontStyle.normal,
+    color: color,
+    height: 1.09,
+    letterSpacing: -size * .035,
+  );
 
   static ThemeData get dark {
+    const scheme = ColorScheme.dark(
+      primary: AppColors.rose,
+      onPrimary: AppColors.night,
+      secondary: AppColors.lavender,
+      tertiary: AppColors.gold,
+      surface: AppColors.surface,
+      onSurface: AppColors.ivory,
+      onSurfaceVariant: AppColors.muted,
+      outlineVariant: AppColors.line,
+    );
     final base = ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
-      colorScheme: const ColorScheme.dark(
-        primary: AppColors.bondPink,
-        onPrimary: AppColors.plumNight,
-        secondary: AppColors.lavender,
-        onSecondary: AppColors.plumNight,
-        tertiary: AppColors.premiumGold,
-        onTertiary: AppColors.plumNight,
-        surface: AppColors.secondarySurface,
-        onSurface: AppColors.ivory,
-      ),
-      scaffoldBackgroundColor: AppColors.plumNight,
+      fontFamily: 'DM Sans',
+      colorScheme: scheme,
+      scaffoldBackgroundColor: AppColors.night,
     );
-
-    final bodyTextTheme = GoogleFonts.nunitoSansTextTheme(base.textTheme).apply(
+    final text = base.textTheme.apply(
       bodyColor: AppColors.ivory,
       displayColor: AppColors.ivory,
     );
-
     return base.copyWith(
-      textTheme: bodyTextTheme.copyWith(
-        displayLarge: GoogleFonts.plusJakartaSans(
-          fontSize: 32,
+      textTheme: text.copyWith(
+        headlineLarge: display(36),
+        headlineMedium: display(30),
+        headlineSmall: display(25),
+        titleLarge: text.titleLarge!.copyWith(
           fontWeight: FontWeight.w700,
-          color: AppColors.ivory,
-          height: 1.15,
-          letterSpacing: -0.4,
+          letterSpacing: -.6,
         ),
-        headlineMedium: GoogleFonts.plusJakartaSans(
-          fontSize: 26,
+        titleMedium: text.titleMedium!.copyWith(
+          fontSize: 17,
           fontWeight: FontWeight.w700,
-          color: AppColors.ivory,
-          height: 1.2,
-          letterSpacing: -0.3,
+          letterSpacing: -.3,
         ),
-        headlineSmall: GoogleFonts.plusJakartaSans(
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          color: AppColors.ivory,
-          height: 1.25,
-        ),
-        titleLarge: GoogleFonts.plusJakartaSans(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: AppColors.ivory,
-          height: 1.25,
-        ),
-        titleMedium: GoogleFonts.plusJakartaSans(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: AppColors.ivory,
-          height: 1.3,
-        ),
-        bodyLarge: GoogleFonts.nunitoSans(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: AppColors.ivory,
+        bodyLarge: text.bodyLarge!.copyWith(height: 1.4, letterSpacing: 0),
+        bodyMedium: text.bodyMedium!.copyWith(
+          color: AppColors.muted,
           height: 1.45,
+          letterSpacing: 0,
         ),
-        bodyMedium: GoogleFonts.nunitoSans(
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-          color: AppColors.secondaryText,
-          height: 1.4,
-        ),
-        labelLarge: GoogleFonts.plusJakartaSans(
+        labelLarge: text.labelLarge!.copyWith(
           fontSize: 16,
           fontWeight: FontWeight.w700,
-          color: AppColors.plumNight,
-          letterSpacing: 0.1,
+          letterSpacing: -.15,
         ),
-        labelMedium: GoogleFonts.nunitoSans(
+        labelMedium: text.labelMedium!.copyWith(
           fontSize: 14,
           fontWeight: FontWeight.w600,
-          color: AppColors.ivory,
+          letterSpacing: 0,
         ),
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: true,
-        foregroundColor: AppColors.ivory,
-      ),
-      dividerTheme: const DividerThemeData(
-        color: AppColors.subtleOutline,
-        thickness: 1,
+      dividerTheme: const DividerThemeData(color: AppColors.line, thickness: 1),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(26),
+          side: const BorderSide(color: AppColors.line),
+        ),
+        titleTextStyle: display(24),
+        contentTextStyle: text.bodyLarge!.copyWith(color: AppColors.muted),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.secondarySurface,
-        contentTextStyle: GoogleFonts.nunitoSans(
-          color: AppColors.ivory,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
-        actionTextColor: AppColors.bondPink,
+        backgroundColor: AppColors.raised,
+        contentTextStyle: text.bodyMedium,
+        actionTextColor: AppColors.rose,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.subtleOutline),
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: AppColors.line),
         ),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return AppColors.plumNight;
-          }
-          return AppColors.secondaryText;
-        }),
-        trackColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return AppColors.bondPink;
-          }
-          return AppColors.plumNight;
-        }),
-        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return AppColors.bondPink;
-          }
-          return AppColors.subtleOutline;
-        }),
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.rose
+              : AppColors.raised,
+        ),
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.night
+              : AppColors.muted,
+        ),
       ),
     );
   }

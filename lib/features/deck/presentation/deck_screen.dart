@@ -11,8 +11,9 @@ import '../../../core/router/app_router.dart';
 import '../../../core/services/feedback_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_buttons.dart';
-import '../../../core/widgets/entre_dos_logo.dart';
-import '../../categories/domain/category_model.dart';
+import '../../../core/widgets/app_navigation.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/illustrations.dart';
 import '../../categories/presentation/catalog_providers.dart';
 import '../../favorites/presentation/favorites_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -163,7 +164,8 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
     ref.read(feedbackServiceProvider).playSwipe();
 
     final seenPart = _deck.sublist(0, _currentIndex + 1);
-    final pendingPart = _deck.sublist(_currentIndex + 1)..shuffle(math.Random());
+    final pendingPart = _deck.sublist(_currentIndex + 1)
+      ..shuffle(math.Random());
 
     setState(() {
       _deck = [...seenPart, ...pendingPart];
@@ -212,298 +214,271 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
         settings.calmReadingMode || MediaQuery.disableAnimationsOf(context);
     final tableMode = settings.tableMode;
 
-    final category = _isFavoritesMode
-        ? const CategoryModel(
-            id: DeckScreen.favoritesCategoryId,
-            title: 'Sus favoritas',
-            subtitle: 'Preguntas guardadas',
-            icon: Icons.favorite_outline_rounded,
-            color: AppColors.deepWine,
-            isPremium: false,
-            questionCount: 0,
-            order: 0,
-          )
-        : ref.watch(categoryByIdProvider(widget.categoryId));
-
-    final questions = _isFavoritesMode
-        ? ref.watch(favoriteQuestionsProvider)
-        : ref.watch(questionsByCategoryProvider(widget.categoryId));
+    final category = ref.watch(categoryByIdProvider(widget.categoryId));
     final favorites = ref.watch(favoritesProvider);
+    _initDeck(
+      _isFavoritesMode
+          ? ref.watch(favoriteQuestionsProvider)
+          : ref.watch(questionsByCategoryProvider(widget.categoryId)),
+    );
+    final current = _isFinished ? null : _deck[_currentIndex];
+    final saved = current != null && favorites.contains(current.id);
+    final currentCategory = _isFavoritesMode && current != null
+        ? ref.watch(categoryByIdProvider(current.categoryId))
+        : category;
+    final title = _isFavoritesMode ? 'Favoritas' : category?.title ?? 'Mazo';
+    final screen = MediaQuery.sizeOf(context);
+    final compact = screen.height < 600;
+    final tight = screen.width <= 365;
+    final hint =
+        !reducedMotion && !settings.swipeHintDismissed && _currentIndex == 0;
 
-    _initDeck(questions);
-
-    final activeCategory = category ??
-        const CategoryModel(
-          id: 'default',
-          title: 'Mazo',
-          subtitle: '',
-          icon: Icons.favorite_outline_rounded,
-          color: AppColors.deepWine,
-          isPremium: false,
-          questionCount: 0,
-          order: 0,
-        );
-
-    final currentQuestion =
-        (!_isFinished && _deck.isNotEmpty && _currentIndex < _deck.length)
-            ? _deck[_currentIndex]
-            : null;
-    final isFavorite =
-        currentQuestion != null && favorites.contains(currentQuestion.id);
-
-    final textTheme = Theme.of(context).textTheme;
+    Widget card(int index, int offset) {
+      final question = _deck[index];
+      final source = _isFavoritesMode
+          ? ref.read(categoryByIdProvider(question.categoryId))
+          : category;
+      if (source == null) return const SizedBox.shrink();
+      return ExcludeSemantics(
+        excluding: index != _currentIndex,
+        child: QuestionSwipeCard(
+          category: source,
+          question: question,
+          horizontalOffsetPercentage: offset,
+          tableMode: tableMode,
+        ),
+      );
+    }
 
     return Scaffold(
-      backgroundColor: AppColors.plumNight,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
-          child: Column(
-            children: [
-              // 1. Cabecera: volver, categoría + progreso y corazón favorita
-              Row(
-                children: [
-                  AppIconButton(
-                    icon: Icons.arrow_back_rounded,
-                    tooltip: 'Volver',
-                    onPressed: () => context.pop(),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            radius: .9,
+            colors: [
+              (currentCategory?.color ?? AppColors.catDeep).withValues(
+                alpha: .5,
+              ),
+              AppColors.night,
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480, maxHeight: 920),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  tight ? 12 : 20,
+                  compact ? 6 : 16,
+                  tight ? 12 : 20,
+                  compact ? 8 : 22,
+                ),
+                child: Column(
+                  children: [
+                    Row(
                       children: [
-                        Text(
-                          activeCategory.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.titleMedium?.copyWith(fontSize: 17),
+                        AppIconButton(
+                          icon: Icons.arrow_back_rounded,
+                          tooltip: 'Volver',
+                          onPressed: () => backOrHome(context),
                         ),
-                        if (!tableMode) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            _isFinished
-                                ? 'Mazo completado'
-                                : 'Pregunta ${_currentIndex + 1} de ${_deck.length}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: AppColors.secondaryText,
-                              fontSize: 14,
-                            ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              Text(
+                                title,
+                                style: Theme.of(context).textTheme.titleMedium,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              if (!tableMode && !_isFinished)
+                                Text(
+                                  'Pregunta ${_currentIndex + 1} de ${_deck.length}',
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                            ],
                           ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Semantics(
-                    button: true,
-                    toggled: isFavorite,
-                    label: isFavorite
-                        ? 'Quitar de favoritas'
-                        : 'Guardar favorita',
-                    child: AppIconButton(
-                      icon: isFavorite
-                          ? Icons.favorite_rounded
-                          : Icons.favorite_border_rounded,
-                      iconColor: isFavorite
-                          ? AppColors.bondPink
-                          : AppColors.ivory,
-                      borderColor: isFavorite
-                          ? AppColors.pinkOutline
-                          : AppColors.subtleOutline,
-                      tooltip: isFavorite
-                          ? 'Quitar de favoritas'
-                          : 'Guardar favorita',
-                      onPressed: currentQuestion == null
-                          ? null
-                          : () => _toggleFavorite(
-                                currentQuestion.id,
+                        ),
+                        const SizedBox(width: 8),
+                        if (current == null)
+                          const SizedBox(width: 48)
+                        else
+                          Semantics(
+                            toggled: saved,
+                            child: AppIconButton(
+                              icon: saved
+                                  ? Icons.favorite_rounded
+                                  : Icons.favorite_border_rounded,
+                              iconColor: saved
+                                  ? AppColors.rose
+                                  : AppColors.ivory,
+                              tooltip: saved
+                                  ? 'Quitar de favoritas'
+                                  : 'Guardar favorita',
+                              onPressed: () => _toggleFavorite(
+                                current.id,
                                 reducedMotion: reducedMotion,
                               ),
-                    ),
-                  ),
-                ],
-              ),
-
-              // 2. Barra de progreso del mazo
-              if (_deck.isNotEmpty && !tableMode) ...[
-                const SizedBox(height: 14),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: SizedBox(
-                    height: 6,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Container(color: AppColors.secondarySurface),
-                        FractionallySizedBox(
-                          alignment: Alignment.centerLeft,
-                          widthFactor: _isFinished
-                              ? 1.0
-                              : ((_currentIndex + 1) / _deck.length)
-                                  .clamp(0.05, 1.0),
-                          child: AnimatedContainer(
-                            duration: Duration(
-                              milliseconds: reducedMotion ? 0 : 240,
                             ),
-                            decoration: BoxDecoration(
-                              color: AppColors.bondPink,
-                              borderRadius: BorderRadius.circular(999),
+                          ),
+                      ],
+                    ),
+                    if (!tableMode && !_isFinished && !compact)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 18, bottom: 8),
+                        child: Row(
+                          children: List.generate(
+                            _deck.length,
+                            (i) => Expanded(
+                              child: Container(
+                                height: 4,
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: i <= _currentIndex
+                                      ? AppColors.rose
+                                      : AppColors.raised,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ],
+                      ),
+                    SizedBox(height: compact ? 6 : 14),
+                    Expanded(
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          if (_isFinished)
+                            _FinishedDeckView(
+                              total: _deck.length,
+                              onShuffle: () => _restartDeck(shuffle: true),
+                              onRestart: _restartDeck,
+                            )
+                          else if (reducedMotion)
+                            card(_currentIndex, 0)
+                          else
+                            LayoutBuilder(
+                              builder: (context, bounds) => CardSwiper(
+                                key: ValueKey(
+                                  'deck_${widget.categoryId}_$_deckVersion',
+                                ),
+                                controller: _swiperController,
+                                cardsCount: _deck.length,
+                                numberOfCardsDisplayed: math.min(
+                                  3,
+                                  _deck.length,
+                                ),
+                                isLoop: false,
+                                maxAngle: 8,
+                                threshold: 35,
+                                duration: const Duration(milliseconds: 260),
+                                scale: .94,
+                                backCardOffset: Offset(
+                                  0,
+                                  bounds.maxHeight * .03 + 7,
+                                ),
+                                padding: const EdgeInsets.fromLTRB(2, 2, 2, 18),
+                                allowedSwipeDirection:
+                                    const AllowedSwipeDirection.only(
+                                      left: true,
+                                      right: true,
+                                    ),
+                                onSwipe: _handleSwipe,
+                                onUndo: _handleUndo,
+                                cardBuilder: (
+                                  context,
+                                  index,
+                                  horizontal,
+                                  vertical,
+                                ) => card(index, horizontal),
+                              ),
+                            ),
+                          if (_showHeartBurst && !reducedMotion)
+                            IgnorePointer(
+                              child: Lottie.asset(
+                                'assets/lottie/heart_burst.json',
+                                width: 190,
+                                height: 190,
+                                repeat: false,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-              ],
-              const SizedBox(height: 18),
-
-              // 3. Tarjeta central apilada sobre 2 tarjetas secundarias
-              Expanded(
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    if (_isFinished || _deck.isEmpty)
-                      _FinishedDeckView(
-                        category: activeCategory,
-                        totalPlayed: _deck.length,
-                        isEmptyFavorites: _isFavoritesMode && _deck.isEmpty,
-                        onShuffleRestart: () => _restartDeck(shuffle: true),
-                        onRestart: () => _restartDeck(),
-                        onBackHome: () => context.pop(),
-                      )
-                    else if (reducedMotion)
-                      QuestionSwipeCard(
-                        category: _isFavoritesMode
-                            ? (ref.watch(
-                                  categoryByIdProvider(
-                                    _deck[_currentIndex].categoryId,
-                                  ),
-                                ) ??
-                                activeCategory)
-                            : activeCategory,
-                        question: _deck[_currentIndex],
-                        cardNumber: _currentIndex + 1,
-                        totalCards: _deck.length,
-                        isFavorite: favorites.contains(_deck[_currentIndex].id),
-                        horizontalOffsetPercentage: 0,
-                        showSwipeHint: false,
-                        tableMode: tableMode,
-                      )
-                    else
-                      CardSwiper(
-                        key: ValueKey('deck_${widget.categoryId}_$_deckVersion'),
-                        controller: _swiperController,
-                        cardsCount: _deck.length,
-                        numberOfCardsDisplayed: math.min(3, _deck.length),
-                        isLoop: false,
-                        maxAngle: 8,
-                        threshold: 35,
-                        duration: const Duration(milliseconds: 260),
-                        scale: 0.94,
-                        backCardOffset: const Offset(0, 12),
-                        padding: const EdgeInsets.fromLTRB(2, 4, 2, 16),
-                        allowedSwipeDirection: const AllowedSwipeDirection.only(
-                          left: true,
-                          right: true,
-                        ),
-                        onSwipe: _handleSwipe,
-                        onUndo: _handleUndo,
-                        cardBuilder: (
-                          context,
-                          index,
-                          horizontalOffsetPercentage,
-                          verticalOffsetPercentage,
-                        ) {
-                          final question = _deck[index];
-                          final cardCategory = _isFavoritesMode
-                              ? (ref.watch(
-                                    categoryByIdProvider(question.categoryId),
-                                  ) ??
-                                  activeCategory)
-                              : activeCategory;
-
-                          return QuestionSwipeCard(
-                            category: cardCategory,
-                            question: question,
-                            cardNumber: index + 1,
-                            totalCards: _deck.length,
-                            isFavorite: favorites.contains(question.id),
-                            horizontalOffsetPercentage:
-                                horizontalOffsetPercentage,
-                            showSwipeHint:
-                                index == 0 && !settings.swipeHintDismissed,
-                            tableMode: tableMode,
-                          );
-                        },
+                    if (!_isFinished) ...[
+                      if (!tableMode && !compact)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 14, bottom: 18),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              if (hint) ...[
+                                const Icon(
+                                  Icons.swipe_outlined,
+                                  size: 18,
+                                  color: AppColors.muted,
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              Flexible(
+                                child: Text(
+                                  hint
+                                      ? 'Desliza cuando estén listos'
+                                      : 'Hablen a su ritmo',
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      else
+                        SizedBox(height: compact ? 6 : 18),
+                      Row(
+                        children: [
+                          AppIconButton(
+                            icon: Icons.undo_rounded,
+                            tooltip: 'Anterior',
+                            size: tight ? 48 : 56,
+                            onPressed: _currentIndex > 0
+                                ? () =>
+                                      _triggerUndo(reducedMotion: reducedMotion)
+                                : null,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: AppPrimaryButton(
+                              label: _currentIndex == _deck.length - 1
+                                  ? 'Finalizar mazo'
+                                  : 'Siguiente',
+                              icon: tight ? null : Icons.arrow_forward_rounded,
+                              compact: tight,
+                              onPressed: () =>
+                                  _triggerNext(reducedMotion: reducedMotion),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          AppIconButton(
+                            icon: Icons.shuffle_rounded,
+                            tooltip: 'Mezclar',
+                            size: tight ? 48 : 56,
+                            onPressed: _currentIndex < _deck.length - 1
+                                ? _shufflePending
+                                : null,
+                          ),
+                        ],
                       ),
-
-                    if (_showHeartBurst && !reducedMotion)
-                      IgnorePointer(
-                        child: Lottie.asset(
-                          'assets/lottie/heart_burst.json',
-                          width: 190,
-                          height: 190,
-                          repeat: false,
-                        ),
-                      ),
+                    ],
                   ],
                 ),
               ),
-
-              const SizedBox(height: 18),
-
-              // 6. Controles inferiores: Anterior, Siguiente (destacado) y Mezclar
-              if (!_isFinished && _deck.isNotEmpty) ...[
-                Row(
-                  children: [
-                    AppIconButton(
-                      icon: Icons.undo_rounded,
-                      tooltip: 'Anterior',
-                      size: 56,
-                      onPressed: _currentIndex > 0
-                          ? () => _triggerUndo(reducedMotion: reducedMotion)
-                          : null,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: AppPrimaryButton(
-                        label: _currentIndex == _deck.length - 1
-                            ? 'Finalizar mazo'
-                            : 'Siguiente',
-                        icon: Icons.arrow_forward_rounded,
-                        onPressed: () =>
-                            _triggerNext(reducedMotion: reducedMotion),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    AppIconButton(
-                      icon: Icons.shuffle_rounded,
-                      tooltip: 'Mezclar',
-                      size: 56,
-                      onPressed: _currentIndex < _deck.length - 1
-                          ? _shufflePending
-                          : null,
-                    ),
-                  ],
-                ),
-                if (!tableMode) ...[
-                  const SizedBox(height: 12),
-                  // 7. Texto discreto
-                  Text(
-                    'Hablen a su ritmo. No hay respuestas incorrectas',
-                    textAlign: TextAlign.center,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: AppColors.secondaryText.withValues(alpha: 0.8),
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
-              ],
-            ],
+            ),
           ),
         ),
       ),
@@ -511,106 +486,63 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
   }
 }
 
-/// 4.4 Fin de mazo
 class _FinishedDeckView extends StatelessWidget {
   const _FinishedDeckView({
-    required this.category,
-    required this.totalPlayed,
-    required this.isEmptyFavorites,
-    required this.onShuffleRestart,
+    required this.total,
+    required this.onShuffle,
     required this.onRestart,
-    required this.onBackHome,
   });
-
-  final CategoryModel category;
-  final int totalPlayed;
-  final bool isEmptyFavorites;
-  final VoidCallback onShuffleRestart;
+  final int total;
+  final VoidCallback onShuffle;
   final VoidCallback onRestart;
-  final VoidCallback onBackHome;
 
   @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Center(
-      child: SingleChildScrollView(
-        child: Container(
-          padding: const EdgeInsets.all(28),
-          decoration: BoxDecoration(
-            color: AppColors.secondarySurface,
-            borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: AppColors.subtleOutline, width: 1),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const EntreDosLogo(size: 74),
-              const SizedBox(height: 20),
-              Text(
-                isEmptyFavorites
-                    ? 'Aquí guardarán sus mejores conversaciones'
-                    : '¡Qué lindo momento compartido!',
-                style: textTheme.headlineSmall,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 10),
-              Text(
-                isEmptyFavorites
-                    ? 'Toquen el corazón en cualquier pregunta del mazo para volver a ella cuando quieran.'
-                    : 'Llegaron al final de este mazo. Las mejores conversaciones no siempre terminan con la última pregunta.',
-                style: textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-              if (!isEmptyFavorites) ...[
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.plumNight.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: AppColors.subtleOutline),
-                  ),
-                  child: Text(
-                    totalPlayed == 1
-                        ? '1 pregunta descubierta'
-                        : '$totalPlayed preguntas descubiertas',
-                    style: textTheme.labelMedium?.copyWith(
-                      color: AppColors.bondPink,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                AppPrimaryButton(
-                  label: 'Mezclar y volver a jugar',
-                  icon: Icons.shuffle_rounded,
-                  onPressed: onShuffleRestart,
-                ),
-                const SizedBox(height: 12),
-                AppSecondaryButton(
-                  label: 'Repetir en el mismo orden',
-                  outlined: true,
-                  onPressed: onRestart,
-                ),
-                const SizedBox(height: 6),
-                AppTertiaryButton(
-                  label: 'Elegir otra categoría',
-                  onPressed: onBackHome,
-                ),
-              ] else ...[
-                const SizedBox(height: 24),
-                AppPrimaryButton(
-                  label: 'Explorar categorías',
-                  onPressed: onBackHome,
-                ),
-              ],
-            ],
-          ),
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox.square(
+          dimension: 150,
+          child: ClipOval(child: DeckArt('modo_mixto')),
         ),
-      ),
-    );
-  }
+        const SizedBox(height: 26),
+        Text(
+          total == 0
+              ? 'Este mazo está vacío'
+              : '¡Qué lindo momento compartido!',
+          style: AppTheme.display(32),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          total == 0
+              ? 'Guarden preguntas con el corazón para volver a ellas cuando quieran.'
+              : total == 1
+              ? 'Compartieron una pregunta.'
+              : 'Compartieron $total preguntas.',
+          style: Theme.of(context).textTheme.bodyLarge!
+              .copyWith(color: AppColors.muted),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 32),
+        if (total > 0) ...[
+          AppPrimaryButton(
+            label: 'Mezclar y volver a jugar',
+            icon: Icons.shuffle_rounded,
+            onPressed: onShuffle,
+          ),
+          const SizedBox(height: 12),
+          AppSecondaryButton(
+            label: 'Repetir en el mismo orden',
+            onPressed: onRestart,
+          ),
+        ],
+        AppTertiaryButton(
+          label: 'Elegir otro mazo',
+          onPressed: () => context.go(AppRoutes.home),
+        ),
+      ],
+    ),
+  );
 }

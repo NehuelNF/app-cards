@@ -1,170 +1,114 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/premium_badge.dart';
+import '../../../../core/widgets/illustrations.dart';
 import '../../domain/category_model.dart';
 
-/// Tarjeta de categoría de Entre Dos:
-/// conserva plena legibilidad tanto en Gratis como en Premium,
-/// distinguiéndose mediante texto e ícono (no solo color).
 class CategoryCard extends StatelessWidget {
   const CategoryCard({
     super.key,
     required this.category,
+    required this.titleSize,
     required this.isLocked,
     required this.onTap,
   });
-
   final CategoryModel category;
+  final double titleSize;
   final bool isLocked;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
+    final count = category.questionCount;
+    final radius = BorderRadius.circular(22);
     return Semantics(
       button: true,
       label:
-          '${category.title}, ${category.subtitle}, ${category.questionCount} preguntas, ${isLocked ? "Premium bloqueada" : "Gratis"}',
+          '${category.title}, $count preguntas${isLocked ? ", requiere Premium" : ""}',
+      excludeSemantics: true,
+      onTap: onTap,
       child: Material(
+        clipBehavior: Clip.antiAlias,
         color: category.color,
-        borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(24),
-          splashColor: AppColors.ivory.withValues(alpha: 0.08),
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color:
-                    isLocked ? AppColors.goldOutline : AppColors.subtleOutline,
-                width: 1,
-              ),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  AppColors.ivory.withValues(alpha: 0.06),
-                  Colors.transparent,
-                ],
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: const BorderSide(color: AppColors.line),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            DeckArt(category.id),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    category.color.withValues(alpha: .48),
+                    Color.alphaBlend(const Color(0x770B091F), category.color),
+                  ],
+                  stops: const [.44, .67, 1],
+                ),
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Fila superior: ícono de categoría + etiqueta Gratis / Premium
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: AppColors.plumNight.withValues(alpha: 0.34),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: AppColors.subtleOutline,
-                          width: 1,
-                        ),
-                      ),
-                      child: Icon(
-                        category.icon,
-                        size: 22,
-                        color: isLocked
-                            ? AppColors.premiumGold
-                            : AppColors.bondPink,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: isLocked
-                          ? const PremiumBadge(
-                              label: 'Premium',
-                              icon: Icons.lock_outline_rounded,
-                              compact: true,
-                            )
-                          : Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color:
-                                    AppColors.plumNight.withValues(alpha: 0.36),
-                                borderRadius: BorderRadius.circular(999),
-                                border: Border.all(
-                                  color: AppColors.subtleOutline,
-                                  width: 1,
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                    Icons.check_circle_outline_rounded,
-                                    size: 13,
-                                    color: AppColors.bondPink,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Flexible(
-                                    child: Text(
-                                      'Gratis',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: textTheme.labelMedium?.copyWith(
-                                        fontSize: 12,
-                                        color: AppColors.ivory,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
+            if (isLocked)
+              const Positioned(
+                right: 10,
+                top: 10,
+                child: CircleAvatar(
+                  radius: 15,
+                  backgroundColor: Color(0xC7121026),
+                  child: Icon(
+                    Icons.lock_rounded,
+                    size: 16,
+                    color: AppColors.gold,
+                  ),
+                ),
+              ),
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onTap,
+                borderRadius: radius,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(7, 0, 7, 15),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          category.title,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.titleMedium!
+                              .copyWith(
+                                fontSize: titleSize,
+                                height: 1.12,
+                                shadows: const [
+                                  Shadow(
+                                    color: Color(0xAA101022),
+                                    blurRadius: 6,
                                   ),
                                 ],
                               ),
-                            ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          count == 1 ? '1 pregunta' : '$count preguntas',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xE6FFF8F1),
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                const Spacer(),
-                Text(
-                  category.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontSize: 16,
-                    color: AppColors.ivory,
-                    height: 1.2,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  category.subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.secondaryText,
-                    fontSize: 14,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  '${category.questionCount} preguntas',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.labelMedium?.copyWith(
-                    color: isLocked
-                        ? AppColors.premiumGold
-                        : AppColors.lavender,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

@@ -1,93 +1,72 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../config/app_config.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 
-/// Logotipo minimalista de Entre Dos: dos elementos entrelazados
-/// que representan vínculo, conversación y cercanía.
-class EntreDosLogo extends StatelessWidget {
-  const EntreDosLogo({
-    super.key,
-    this.size = 76,
-    this.primaryColor = AppColors.bondPink,
-    this.secondaryColor = AppColors.premiumGold,
-  });
-
+class Wordmark extends StatelessWidget {
+  const Wordmark({super.key, this.size = 27});
   final double size;
-  final Color primaryColor;
-  final Color secondaryColor;
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size * 0.68,
-      child: CustomPaint(
-        painter: _IntertwinedMarkPainter(
-          primaryColor: primaryColor,
-          secondaryColor: secondaryColor,
-        ),
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      EntreDosLogo(size: size * 1.36),
+      SizedBox(width: size * .3),
+      Text(
+        AppConfig.brandWordmark,
+        style: AppTheme.display(size).copyWith(fontWeight: FontWeight.w600),
       ),
-    );
-  }
+    ],
+  );
 }
 
-class _IntertwinedMarkPainter extends CustomPainter {
-  const _IntertwinedMarkPainter({
-    required this.primaryColor,
-    required this.secondaryColor,
-  });
+/// Dos corazones dibujados en un solo plano, con el cruce alternado.
+class EntreDosLogo extends StatelessWidget {
+  const EntreDosLogo({super.key, this.size = 76});
+  final double size;
 
-  final Color primaryColor;
-  final Color secondaryColor;
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size(size, size * .78), painter: const _HeartPainter());
+}
+
+class _HeartPainter extends CustomPainter {
+  const _HeartPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final stroke = (size.height * 0.085).clamp(2.4, 5.5);
-    final radius = (size.height - stroke * 2) / 2;
-    final centerY = size.height / 2;
-    final leftCenter = Offset(size.width * 0.37, centerY);
-    final rightCenter = Offset(size.width * 0.63, centerY);
-
-    final glowPaint = Paint()
-      ..color = primaryColor.withValues(alpha: 0.14)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
-
-    canvas.drawCircle(leftCenter, radius, glowPaint);
-    canvas.drawCircle(rightCenter, radius, glowPaint);
-
-    final leftPaint = Paint()
-      ..color = primaryColor
+    canvas.scale(size.width / 64);
+    final pen = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
+      ..strokeWidth = 4.1
+      ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round;
-
-    final rightPaint = Paint()
-      ..color = secondaryColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round;
-
-    // Círculo izquierdo completo
-    canvas.drawCircle(leftCenter, radius, leftPaint);
-    // Círculo derecho completo
-    canvas.drawCircle(rightCenter, radius, rightPaint);
-
-    // Efecto entrelazado sutil en la intersección superior
-    final interlaceArc = Rect.fromCircle(center: leftCenter, radius: radius);
-    canvas.drawArc(interlaceArc, -0.95, 0.85, false, leftPaint);
-
-    // Chispa central de encuentro
-    final centerDot = Paint()..color = AppColors.ivory;
-    canvas.drawCircle(
-      Offset(size.width * 0.5, centerY),
-      stroke * 0.65,
-      centerDot,
+    final left = Path()
+      ..moveTo(29, 42)
+      ..cubicTo(21, 38, 3, 31, 3, 18)
+      ..cubicTo(3, 8, 13, 4, 20, 11)
+      ..cubicTo(24, -1, 40, 3, 40, 15)
+      ..cubicTo(40, 24, 33, 34, 29, 42)
+      ..close();
+    final right = Path()
+      ..moveTo(36, 46)
+      ..cubicTo(29, 39, 20, 30, 21, 21)
+      ..cubicTo(22, 10, 36, 8, 41, 19)
+      ..cubicTo(53, 9, 65, 20, 59, 30)
+      ..cubicTo(55, 37, 43, 43, 36, 46)
+      ..close();
+    canvas.drawPath(left, pen..color = AppColors.rose);
+    canvas.drawPath(right, pen..color = AppColors.peach);
+    canvas.drawPath(
+      Path()
+        ..moveTo(40, 15)
+        ..cubicTo(40, 24, 33, 34, 29, 42),
+      pen..color = AppColors.rose,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _IntertwinedMarkPainter oldDelegate) {
-    return oldDelegate.primaryColor != primaryColor ||
-        oldDelegate.secondaryColor != secondaryColor;
-  }
+  bool shouldRepaint(_HeartPainter oldDelegate) => false;
 }

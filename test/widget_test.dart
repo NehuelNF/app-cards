@@ -1,23 +1,33 @@
 import 'package:app_cards/app.dart';
 import 'package:app_cards/core/config/app_config.dart';
+import 'package:app_cards/features/categories/presentation/widgets/category_card.dart';
+import 'package:app_cards/features/deck/presentation/widgets/question_swipe_card.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    // Usar las fuentes reales para comprobar el espacio que ocupan los títulos.
+    await (FontLoader(
+      'DM Sans',
+    )..addFont(rootBundle.load('assets/fonts/DMSans.ttf'))).load();
+    await (FontLoader('Fraunces')
+          ..addFont(rootBundle.load('assets/fonts/Fraunces.ttf'))
+          ..addFont(rootBundle.load('assets/fonts/Fraunces-Italic.ttf')))
+        .load();
   });
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  void setMobileViewport(WidgetTester tester) {
-    tester.view.physicalSize = const Size(412, 915);
+  void setViewport(WidgetTester tester, [Size size = const Size(412, 915)]) {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -33,110 +43,180 @@ void main() {
   }
 
   testWidgets(
-      'Entre Dos flow: Splash -> Home -> Deck swipe/undo -> Favorites deck & End screen',
-      (tester) async {
-    setMobileViewport(tester);
+    'Entre Dos flow: Splash -> Home -> Deck swipe/undo -> Favorites deck & End screen',
+    (tester) async {
+      setViewport(tester);
 
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: AppCardsApp(),
-      ),
-    );
+      await tester.pumpWidget(const ProviderScope(child: AppCardsApp()));
 
-    // 4.1 Splash Screen
-    expect(find.text(AppConfig.brandWordmark), findsOneWidget);
-    expect(find.text(AppConfig.tagline), findsOneWidget);
+      // 4.1 Splash Screen
+      expect(find.text(AppConfig.brandWordmark), findsOneWidget);
+      expect(find.text(AppConfig.tagline), findsOneWidget);
 
-    // Transición automática al Home
+      // Transición automática al Home
+      await tester.pump(const Duration(milliseconds: 1050));
+      await pumpFrames(tester, totalMs: 500);
+
+      // 4.2 Home
+      expect(find.text('17 preguntas gratis'), findsOneWidget);
+      expect(find.text('Mazo al azar'), findsOneWidget);
+      expect(find.text('Elijan un mazo'), findsOneWidget);
+      expect(find.text('Rompehielos'), findsOneWidget);
+
+      // Abrir categoría gratuita
+      await tester.tap(find.text('Rompehielos'));
+      await pumpFrames(tester, totalMs: 500);
+
+      // 4.3 Mazo de preguntas
+      expect(find.byType(CardSwiper), findsOneWidget);
+      expect(find.text('Pregunta 1 de 6'), findsOneWidget);
+      expect(find.text('Desliza cuando estén listos'), findsOneWidget);
+
+      // Marcar favorita
+      await tester.tap(find.byTooltip('Guardar favorita'));
+      await pumpFrames(tester, totalMs: 900);
+
+      // Siguiente pregunta
+      await tester.tap(find.text('Siguiente'));
+      await pumpFrames(tester, totalMs: 600);
+      expect(find.text('Pregunta 2 de 6'), findsOneWidget);
+
+      // Anterior (deshacer swipe)
+      await tester.tap(find.byTooltip('Anterior'));
+      await pumpFrames(tester, totalMs: 600);
+      expect(find.text('Pregunta 1 de 6'), findsOneWidget);
+
+      // Volver al Home y entrar a Favoritas
+      await tester.tap(find.byTooltip('Volver'));
+      await pumpFrames(tester, totalMs: 500);
+
+      await tester.tap(find.byTooltip('Favoritas'));
+      await pumpFrames(tester, totalMs: 500);
+
+      // 4.5 Favoritas
+      expect(find.text('Jugar mis favoritas'), findsOneWidget);
+
+      // Jugar mazo de favoritas y completar hasta 4.4 Fin de mazo
+      await tester.tap(find.text('Jugar mis favoritas'));
+      await pumpFrames(tester, totalMs: 500);
+      expect(find.text('Finalizar mazo'), findsOneWidget);
+
+      await tester.tap(find.text('Finalizar mazo'));
+      await pumpFrames(tester, totalMs: 600);
+      expect(find.text('¡Qué lindo momento compartido!'), findsOneWidget);
+      expect(find.text('Mezclar y volver a jugar'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Locked category opens contextual Paywall and Settings toggles work',
+    (tester) async {
+      setViewport(tester);
+
+      await tester.pumpWidget(const ProviderScope(child: AppCardsApp()));
+
+      await tester.pump(const Duration(milliseconds: 1050));
+      await pumpFrames(tester, totalMs: 500);
+
+      // 4.7 Ajustes
+      await tester.tap(find.byTooltip('Ajustes'));
+      await pumpFrames(tester, totalMs: 500);
+      expect(find.text('Efectos de sonido'), findsOneWidget);
+      expect(find.text('Modo lectura tranquila'), findsOneWidget);
+      expect(find.text('Modo mesa'), findsOneWidget);
+
+      await tester.tap(find.byType(Switch).first);
+      await pumpFrames(tester, totalMs: 250);
+      await tester.tap(find.byTooltip('Volver'));
+      await pumpFrames(tester, totalMs: 500);
+
+      // 4.6 Paywall contextual desde categoría bloqueada
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -350));
+      await pumpFrames(tester, totalMs: 400);
+
+      await tester.tap(find.text('Picantes +18'));
+      await pumpFrames(tester, totalMs: 500);
+
+      expect(
+        find.text('Desbloqueen Picantes +18 y sigan descubriéndose'),
+        findsOneWidget,
+      );
+      expect(find.text('Desbloquear Premium'), findsOneWidget);
+    },
+  );
+
+  Future<void> start(WidgetTester tester, Size size) async {
+    setViewport(tester, size);
+    await tester.pumpWidget(const ProviderScope(child: AppCardsApp()));
     await tester.pump(const Duration(milliseconds: 1050));
-    await pumpFrames(tester, totalMs: 500);
+    await tester.pumpAndSettle();
+  }
 
-    // 4.2 Home
-    expect(find.text('Un momento para ustedes'), findsOneWidget);
-    expect(find.text('¿De qué hablamos hoy?'), findsOneWidget);
-    expect(find.text('Elijan una categoría'), findsOneWidget);
-    expect(find.text('Rompehielos / Divertidas'), findsOneWidget);
+  testWidgets(
+    'La vista amplia muestra los seis mazos y el azar abre uno disponible',
+    (tester) async {
+      await start(tester, const Size(1280, 720));
+      final cards = find.byType(CategoryCard);
+      expect(cards.hitTestable(), findsNWidgets(6));
+      expect(
+        tester.getTopLeft(cards.first).dy,
+        tester.getTopLeft(cards.last).dy,
+      );
+      await tester.tap(find.text('Mazo al azar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pregunta 1 de 6'), findsOneWidget);
+      expect(find.byType(CardSwiper), findsOneWidget);
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.text('16 preguntas gratis'), findsOneWidget);
+      await tester.tap(find.byTooltip('Favoritas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Explorar mazos'), findsOneWidget);
+      await tester.tap(find.byTooltip('Ajustes'));
+      await tester.pumpAndSettle();
+      expect(find.text('Plan gratuito'), findsOneWidget);
+      await tester.tap(find.byTooltip('Inicio'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mazo al azar'), findsOneWidget);
+    },
+  );
 
-    // Abrir categoría gratuita
-    await tester.tap(find.text('Rompehielos / Divertidas'));
-    await pumpFrames(tester, totalMs: 500);
-
-    // 4.3 Mazo de preguntas
-    expect(find.byType(CardSwiper), findsOneWidget);
-    expect(find.text('Pregunta 1 de 6'), findsOneWidget);
-    expect(find.text('Desliza cuando estén listos'), findsOneWidget);
-
-    // Marcar favorita
-    await tester.tap(find.byTooltip('Guardar favorita'));
-    await pumpFrames(tester, totalMs: 900);
-
-    // Siguiente pregunta
-    await tester.tap(find.text('Siguiente'));
-    await pumpFrames(tester, totalMs: 600);
+  testWidgets('En una pantalla pequeña se puede deslizar a ambos lados', (
+    tester,
+  ) async {
+    await start(tester, const Size(320, 568));
+    await tester.tap(find.byType(CategoryCard).first);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(CardSwiper), const Offset(-180, 0));
+    await tester.pumpAndSettle();
     expect(find.text('Pregunta 2 de 6'), findsOneWidget);
-
-    // Anterior (deshacer swipe)
+    await tester.drag(find.byType(CardSwiper), const Offset(180, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Pregunta 3 de 6'), findsOneWidget);
     await tester.tap(find.byTooltip('Anterior'));
-    await pumpFrames(tester, totalMs: 600);
-    expect(find.text('Pregunta 1 de 6'), findsOneWidget);
-
-    // Volver al Home y entrar a Favoritas
-    await tester.tap(find.byTooltip('Volver'));
-    await pumpFrames(tester, totalMs: 500);
-
-    await tester.tap(find.byTooltip('Favoritas'));
-    await pumpFrames(tester, totalMs: 500);
-
-    // 4.5 Favoritas
-    expect(find.text('Jugar mis favoritas'), findsOneWidget);
-
-    // Jugar mazo de favoritas y completar hasta 4.4 Fin de mazo
-    await tester.tap(find.text('Jugar mis favoritas'));
-    await pumpFrames(tester, totalMs: 500);
-    expect(find.text('Finalizar mazo'), findsOneWidget);
-
-    await tester.tap(find.text('Finalizar mazo'));
-    await pumpFrames(tester, totalMs: 600);
-    expect(find.text('¡Qué lindo momento compartido!'), findsOneWidget);
-    expect(find.text('Mezclar y volver a jugar'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Pregunta 2 de 6'), findsOneWidget);
   });
 
-  testWidgets('Locked category opens contextual Paywall and Settings toggles work',
-      (tester) async {
-    setMobileViewport(tester);
-
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: AppCardsApp(),
-      ),
-    );
-
-    await tester.pump(const Duration(milliseconds: 1050));
-    await pumpFrames(tester, totalMs: 500);
-
-    // 4.7 Ajustes
-    await tester.tap(find.byTooltip('Ajustes'));
-    await pumpFrames(tester, totalMs: 500);
-    expect(find.text('Efectos de sonido'), findsOneWidget);
-    expect(find.text('Modo lectura tranquila'), findsOneWidget);
-    expect(find.text('Modo mesa'), findsOneWidget);
-
-    await tester.tap(find.byType(Switch).first);
-    await pumpFrames(tester, totalMs: 250);
-    await tester.tap(find.byTooltip('Volver'));
-    await pumpFrames(tester, totalMs: 500);
-
-    // 4.6 Paywall contextual desde categoría bloqueada
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -350));
-    await pumpFrames(tester, totalMs: 400);
-
-    await tester.tap(find.text('Picantes +18'));
-    await pumpFrames(tester, totalMs: 500);
-
-    expect(
-      find.text('Desbloqueen Picantes +18 y sigan descubriéndose'),
-      findsOneWidget,
-    );
-    expect(find.text('Desbloquear Premium'), findsOneWidget);
-  });
+  testWidgets(
+    'Con texto grande y modos mesa y lectura tranquila se puede avanzar sin animaciones',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'settings_calm_reading_mode': true,
+        'settings_table_mode': true,
+      });
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await start(tester, const Size(360, 740));
+      await tester.tap(find.byType(CategoryCard).first);
+      await tester.pumpAndSettle();
+      expect(find.byType(CardSwiper), findsNothing);
+      final card = find.byType(QuestionSwipeCard);
+      expect(tester.widget<QuestionSwipeCard>(card).tableMode, isTrue);
+      expect(tester.widget<QuestionSwipeCard>(card).question.id, 'q_romp_1');
+      await tester.tap(find.text('Siguiente'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<QuestionSwipeCard>(card).question.id, 'q_romp_2');
+    },
+  );
 }

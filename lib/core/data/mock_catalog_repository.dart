@@ -19,7 +19,7 @@ class MockCatalogRepository {
     return [
       CategoryModel(
         id: 'rompehielos',
-        title: 'Rompehielos / Divertidas',
+        title: 'Rompehielos',
         subtitle: 'Rían juntos',
         icon: Icons.auto_awesome_outlined,
         color: AppColors.catIcebreaker,
@@ -39,7 +39,7 @@ class MockCatalogRepository {
       ),
       CategoryModel(
         id: 'romanticas',
-        title: 'Románticas y recuerdos',
+        title: 'Románticas',
         subtitle: 'Revivir momentos',
         icon: Icons.mail_outline_rounded,
         color: AppColors.catRomantic,

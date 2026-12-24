@@ -8,109 +8,115 @@ import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/entre_dos_logo.dart';
+import '../../../core/widgets/illustrations.dart';
 
-/// 4.1 Splash Screen:
-/// Fondo ciruela, logotipo de dos elementos entrelazados,
-/// nombre «entre dos.» en marfil y lema «Una pregunta. Mil conversaciones.».
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, this.autoNavigate = true});
-
   final bool autoNavigate;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _fadeAnimation;
-  Timer? _navigationTimer;
+class _SplashScreenState extends State<SplashScreen> {
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 520),
-    );
-    _fadeAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    );
-    _controller.forward();
-
     if (widget.autoNavigate) {
-      _navigationTimer = Timer(const Duration(milliseconds: 950), _goHome);
+      _timer = Timer(const Duration(milliseconds: 950), _goHome);
     }
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(DeckArt.image, context);
+  }
+
   void _goHome() {
-    if (!mounted) return;
-    context.go(AppRoutes.home);
+    _timer?.cancel();
+    if (mounted) context.go(AppRoutes.home);
   }
 
   @override
   void dispose() {
-    _navigationTimer?.cancel();
-    _controller.dispose();
+    _timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final disableAnimations = MediaQuery.disableAnimationsOf(context);
-
-    final content = Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        const EntreDosLogo(size: 88),
-        const SizedBox(height: 24),
-        Text(
-          AppConfig.brandWordmark,
-          style: AppTheme.brandWordmarkStyle(fontSize: 38),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          AppConfig.tagline,
-          style: textTheme.bodyLarge?.copyWith(
-            color: AppColors.secondaryText,
-            letterSpacing: 0.2,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
-
-    return GestureDetector(
-      onTap: _goHome,
-      child: Scaffold(
-        backgroundColor: AppColors.plumNight,
-        body: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.1),
-              radius: 0.9,
-              colors: [
-                Color(0x55623447),
-                AppColors.plumNight,
-              ],
+    final size = MediaQuery.sizeOf(context);
+    return Scaffold(
+      body: GestureDetector(
+        onTap: _goHome,
+        behavior: HitTestBehavior.opaque,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const Image(
+              image: NightScene.image,
+              fit: BoxFit.cover,
+              alignment: Alignment(.62, 0),
             ),
-          ),
-          child: SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: disableAnimations
-                    ? content
-                    : FadeTransition(
-                        opacity: _fadeAnimation,
-                        child: content,
-                      ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    AppColors.night,
+                    Color(0xAA101022),
+                    Color(0x33101022),
+                    AppColors.night,
+                  ],
+                  stops: [0, .35, .65, 1],
+                ),
               ),
             ),
-          ),
+            SafeArea(
+              child: Align(
+                alignment: Alignment(0, size.height < 460 ? 0 : -.52),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: TweenAnimationBuilder<double>(
+                    duration: Duration(
+                      milliseconds: MediaQuery.disableAnimationsOf(context)
+                          ? 0
+                          : 500,
+                    ),
+                    tween: Tween(begin: .15, end: 1),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, value, child) =>
+                        Opacity(opacity: value, child: child),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const EntreDosLogo(),
+                        const SizedBox(height: 14),
+                        Text(
+                          AppConfig.brandWordmark,
+                          style: AppTheme.display(46),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          AppConfig.tagline,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: AppColors.ivory,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

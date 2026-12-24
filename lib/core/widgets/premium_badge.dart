@@ -2,58 +2,64 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// Insignia dorada refinada (#E9C783) con ícono + texto para distinguir Premium.
 class PremiumBadge extends StatelessWidget {
-  const PremiumBadge({
-    super.key,
-    this.label = 'Premium',
-    this.icon = Icons.workspace_premium_rounded,
-    this.compact = false,
-  });
-
+  const PremiumBadge({super.key, this.label = 'Premium'});
   final String label;
-  final IconData icon;
-  final bool compact;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: compact ? 8 : 12,
-        vertical: compact ? 4 : 6,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.premiumGold.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(
-          color: AppColors.goldOutline,
-          width: 1,
-        ),
-      ),
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: const Color(0xDD302338),
+      border: Border.all(color: const Color(0x80FFD48D)),
+      borderRadius: BorderRadius.circular(28),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            icon,
-            size: compact ? 14 : 16,
-            color: AppColors.premiumGold,
-          ),
-          const SizedBox(width: 5),
+          const CustomPaint(size: Size(18, 16), painter: _Crown()),
+          const SizedBox(width: 7),
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: AppColors.premiumGold,
-                    fontSize: compact ? 12 : 14,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.2,
-                  ),
+              style: Theme.of(context).textTheme.labelMedium!
+                  .copyWith(color: AppColors.gold, fontWeight: FontWeight.w700),
             ),
           ),
         ],
       ),
+    ),
+  );
+}
+
+class _Crown extends CustomPainter {
+  const _Crown();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final crown = Path()
+      ..moveTo(1, 3)
+      ..lineTo(5.5, 6.5)
+      ..lineTo(9, 1)
+      ..lineTo(12.5, 6.5)
+      ..lineTo(17, 3)
+      ..lineTo(15, 12)
+      ..lineTo(3, 12)
+      ..close()
+      ..moveTo(4, 15)
+      ..lineTo(14, 15);
+    canvas.drawPath(
+      crown,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 1.6
+        ..strokeJoin = StrokeJoin.round
+        ..color = AppColors.gold,
     );
   }
+
+  @override
+  bool shouldRepaint(_Crown oldDelegate) => false;
 }

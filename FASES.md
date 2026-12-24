@@ -43,19 +43,19 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 
 ---
 
-### Fase 1: Diseño Visual (Cartoon) y Prototipo Navegable
-**Objetivo:** Construir la identidad visual cartoon/romántica y todas las pantallas principales conectadas entre sí usando datos locales de prueba (*mock data*).
+### Fase 1: Diseño visual de Entre Dos y prototipo navegable
+**Objetivo:** Construir la identidad visual nocturna de Entre Dos y todas las pantallas principales conectadas entre sí usando datos locales de prueba (*mock data*).
 
 **Tareas:**
-- [x] Crear sistema de diseño (`AppTheme`, `AppColors`): paleta de colores vibrante por categoría, tipografías redondeadas (`Fredoka` + `Nunito`), sombras y estilos de tarjetas.
-- [x] Construir componentes reutilizables estilo cartoon (`CartoonButton`, `CartoonIconButton`, `CartoonCard`, `PremiumBadge`, `FreeQuotaBanner`, `MobileViewportShell`).
+- [x] Definir en `AppTheme` y `AppColors` los colores de cada mazo y las tipografías locales Fraunces y DM Sans.
+- [x] Compartir componentes de navegación, botones e ilustraciones entre las pantallas del juego.
 - [x] Configurar navegación con `go_router` (Splash, Home, Mazo de preguntas, Favoritas, Paywall, Ajustes).
 - [x] Implementar pantalla de **Home (Categorías)** con categorías abiertas y bloqueadas visualmente.
 - [x] Implementar pantalla de **Ajustes** (estructura base + toggles de sonido y vibración con `shared_preferences`).
 - [x] Crear repositorio *mock* con categorías y preguntas de ejemplo para probar la experiencia rápido.
 
 **Qué se espera al terminar:**
-- App navegable de punta a punta con la estética cartoon, romántica y llamativa ya palpable en pantalla.
+- Los jugadores pueden elegir un mazo y recorrer la app desde el móvil o una pantalla amplia.
 
 ---
 
@@ -149,3 +149,4 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | 2026-12-24 | Fase 1 | Sistema de diseño cartoon/romántico, widgets 3D reutilizables, marco móvil para preview en Chrome, catálogo mock (6 categorías, 24 preguntas), navegación completa (`Splash`, `Home`, `Deck`, `Favoritas`, `Paywall`, `Ajustes` con `SharedPreferences`) y pruebas pasando. **Fase 1 completada.** |
 | 2026-12-24 | Fase 2 | `CardSwiper` físico izquierda/derecha con sello al arrastrar, deshacer/mezclar, `FeedbackService` (háptica + 3 sonidos `.wav`), 3 animaciones Lottie locales (`heart_pulse`, `heart_burst`, `celebration_stars`), favoritas persistidas con modo mazo deslizable, tests y build web OK. **Fase 2 completada.** |
 | 2026-12-24 | Rediseño UI/UX | Rediseño integral aplicado según especificación **Entre Dos**: paleta nocturna (`#241D2B`, `#623447`, `#F3B9C2`, `#FFF7F2`, `#E9C783`), tipografías `Fraunces` + `Plus Jakarta Sans` + `Nunito Sans`, logotipo entrelazado, 7 pantallas renovadas, *Modo lectura tranquila*, *Modo mesa*, *Deshacer* al quitar favoritas, confirmación `+18` y conteos reales. |
+| 2026-12-24 | Diseño ilustrado | Nueva [portada y cartas](docs/entre-dos.png), seis ilustraciones de mazos, iconos de Android y web, fuentes locales y navegación adaptada al ancho disponible. Se añadió la opción de elegir un mazo al azar. |
