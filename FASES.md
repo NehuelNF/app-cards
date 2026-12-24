@@ -14,7 +14,7 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 
 | Fase | Nombre | Estado | Progreso | Entregable Principal |
 | :--- | :--- | :--- | :---: | :--- |
-| **Fase 0** | Definición y Preparación del Entorno | 🚧 En progreso | 55% | Documentación + Flutter instalado + Proyecto base corriendo en navegador |
+| **Fase 0** | Definición y Preparación del Entorno | ✅ Completada | 100% | Documentación + Flutter instalado + Proyecto base corriendo en navegador |
 | **Fase 1** | Diseño Visual (Cartoon) y Prototipo Navegable | ⏳ Pendiente | 0% | UI completa navegable con datos de prueba |
 | **Fase 2** | Experiencia Core: Mazo Deslizable y Animaciones | ⏳ Pendiente | 0% | Swipe fluido, animaciones, favoritas y háptica funcionando |
 | **Fase 3** | Integración con Firebase (Firestore + Offline + Auth Anónima) | ⏳ Pendiente | 0% | Datos reales desde nube, modo offline y carga masiva de preguntas |
@@ -34,9 +34,9 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 - [x] Definir plan de trabajo por fases y seguimiento (`FASES.md`).
 - [x] Verificar entorno local (`flutter`, Git, Chrome, Firebase CLI).
 - [x] Instalar Flutter SDK (`3.50.4` stable) dentro del proyecto (`flutter_sdk/`) y agregarlo al `PATH` de usuario.
-- [ ] Crear proyecto base de Flutter con soporte para Android y Web (`--platforms=android,web`) para previsualizar en navegador sin emuladores.
-- [ ] Configurar estructura de carpetas *feature-first*, paquetes iniciales (`flutter_riverpod`, `go_router`, `google_fonts`) y reglas de linter.
-- [ ] Inicializar repositorio Git y `.gitignore`.
+- [x] Crear proyecto base de Flutter con soporte para Android y Web (`--platforms=android,web`) para previsualizar en navegador sin emuladores.
+- [x] Configurar estructura de carpetas *feature-first*, paquetes iniciales (`flutter_riverpod`, `go_router`, `google_fonts`, `shared_preferences`) y reglas de linter.
+- [x] Inicializar repositorio Git, `.gitignore` (excluyendo `flutter_sdk/`) y subir a GitHub (`NehuelNF/app-cards`).
 
 **Qué se espera al terminar:**
 - Proyecto Flutter creado, estructurado limpiamente y ejecutándose en Chrome (navegador) sin errores, listo para compilar en Android más adelante.
@@ -145,3 +145,4 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | :--- | :--- | :--- |
 | 2026-12-23 | Fase 0 | Definición inicial del producto, decisiones clave, creación de `CONTEXTO.md` y `FASES.md`. |
 | 2026-12-24 | Fase 0 | Verificación de entorno e instalación de Flutter SDK `3.50.4` (stable) en `flutter_sdk/` + configuración de `PATH`. Chrome y Edge detectados para desarrollo web. |
+| 2026-12-24 | Fase 0 | Repositorio subido a GitHub (`app-cards`), proyecto base Flutter (`android,web`) creado, estructura *feature-first* + Riverpod/GoRouter/GoogleFonts/SharedPreferences configurados, `flutter analyze`, `flutter test` y `flutter build web` verificados sin errores. **Fase 0 completada.** |

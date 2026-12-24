@@ -1,7 +1,7 @@
 # Contexto General del Proyecto
 
-> **Estado:** En definición / Planificación inicial  
-> **Nombre del proyecto:** *Por definir* (provisional: App de Preguntas para Parejas)  
+> **Estado:** Fase 0 completada — Listo para iniciar Fase 1 (Diseño Visual y Prototipo Navegable)  
+> **Nombre del proyecto:** *Por definir* (provisional: `app_cards` / App Cards)  
 > **Plataforma inicial:** Android (MVP enfocado exclusivamente en Android)  
 > **Stack principal:** Flutter + Firebase + RevenueCat
 
@@ -84,8 +84,8 @@ Las categorías se gestionarán dinámicamente desde Firestore, por lo que podr�
 
 ## 6. Stack Tecnológico
 
-### Frontend (Flutter - Android)
-- **Framework:** Flutter (Dart, null-safety).
+### Frontend (Flutter - Android / Preview Web)
+- **Framework:** Flutter `3.50.4` (Dart `3.14.4`, `package:material_ui/material_ui.dart`).
 - **Gestión de estado:** `flutter_riverpod` (limpio, escalable y testeable).
 - **Navegación:** `go_router`.
 - **Tarjetas deslizables:** `flutter_card_swiper`.
