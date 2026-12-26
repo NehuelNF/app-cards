@@ -17,8 +17,8 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | **Fase 0** | Definición y Preparación del Entorno | ✅ Completada | 100% | Documentación + Flutter instalado + Proyecto base corriendo en navegador |
 | **Fase 1** | Diseño Visual (**Entre Dos**) y Prototipo Navegable | ✅ Completada | 100% | UI nocturna/íntima completa navegable con datos de prueba |
 | **Fase 2** | Experiencia Core: Mazo Deslizable y Animaciones | ✅ Completada | 100% | Swipe fluido, animaciones, favoritas y háptica funcionando |
-| **Fase 3** | Integración con Firebase (Firestore + Offline + Auth Anónima) | ⏳ Pendiente | 0% | Datos reales desde nube, modo offline y carga masiva de preguntas |
-| **Fase 4** | Límite Gratuito, Login Diferido y Suscripciones | ⏳ Pendiente | 0% | Paywall, Google Sign-In con vinculación y RevenueCat en pruebas |
+| **Fase 3** | Integración con Firebase (Firestore + Offline + Auth Anónima) | ✅ Completada | 100% | Datos reales desde nube, modo offline y carga masiva de preguntas |
+| **Fase 4** | Límite Gratuito, Paywall y Suscripciones (Sin Login) | ✅ Completada | 100% | Paywall, recuperación de flujo, RevenueCat listo para Android y Sandbox en Chrome |
 | **Fase 5** | Branding Final, Contenido Completo y QA | ⏳ Pendiente | 0% | Nombre/ícono final, catálogo completo y pruebas en dispositivos |
 | **Fase 6** | Publicación en Google Play Store | ⏳ Pendiente | 0% | Release `.aab` firmado, pruebas cerradas y salida a producción |
 
@@ -79,32 +79,32 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 **Objetivo:** Conectar la app a la nube para gestionar categorías, preguntas y progreso en tiempo real, manteniendo funcionamiento sin internet.
 
 **Tareas:**
-- [ ] Crear y configurar proyecto en Firebase Console para Android (`flutterfire configure`).
-- [ ] Implementar **Firebase Anonymous Auth** automático al iniciar la app (invisible para el usuario).
-- [ ] Configurar persistencia offline de Cloud Firestore.
-- [ ] Conectar lectura de `config/app`, `categories` y `questions` desde Firestore reemplazando el repositorio *mock*.
-- [ ] Sincronizar `users/{uid}` en Firestore (preguntas vistas, favoritas, contador `freeQuestionsUsed`).
-- [ ] Crear script de carga masiva (seed script) para subir o actualizar lotes de categorías y preguntas desde un archivo JSON/CSV a Firestore sin cargarlas una por una a mano.
+- [x] Crear y configurar proyecto en Firebase Console (`entre-dos-d84ce`) para Android y Web (`flutterfire configure`).
+- [x] Implementar **Firebase Anonymous Auth** automático al iniciar la app (`FirebaseBootstrap`, invisible para el usuario).
+- [x] Configurar persistencia offline de Cloud Firestore (`persistenceEnabled: true`, caché ilimitada).
+- [x] Conectar lectura de `config/app`, `categories` y `questions` desde Firestore (`FirestoreCatalogRepository` con respaldo local).
+- [x] Sincronizar `users/{uid}` en Firestore (preguntas vistas, favoritas, contador `freeQuestionsUsed`) mediante `UserProgressRepository`.
+- [x] Crear catálogo maestro (`tools/catalog_seed.json`), script de carga masiva (`tools/seed_firestore.mjs`) y reglas de seguridad (`firestore.rules` + `firestore.indexes.json`).
 
 **Qué se espera al terminar:**
 - App 100% conectada a Firebase, funcionando incluso en modo avión (offline) tras la primera carga, y lista para recibir nuevas preguntas sin recompilar.
 
 ---
 
-### Fase 4: Límite Gratuito, Login Diferido y Suscripciones
-**Objetivo:** Implementar el modelo de monetización completo con cero fricción inicial y protección de contenido premium.
+### Fase 4: Límite Gratuito, Paywall y Suscripciones (Sin Login)
+**Objetivo:** Implementar el modelo de monetización completo sin fricción de registro (sesión anónima + compras directas con Google Play / RevenueCat) y protección de contenido premium.
 
 **Tareas:**
-- [ ] Implementar lógica del límite gratuito leyendo `freeQuestionsLimit` desde `config/app` (inicialmente `17`, ajustable en cualquier momento).
-- [ ] Mostrar indicador visual del cupo gratuito restante y disparar el **Paywall** al llegar al límite o tocar una categoría bloqueada.
-- [ ] Diseñar y animar la pantalla de **Paywall** (beneficios, selector de planes, restaurar compras).
-- [ ] Implementar **Login diferido** (Google Sign-In) que aparece al intentar suscribirse siendo anónimo, usando `linkWithCredential` para conservar favoritas y progreso.
-- [ ] Configurar **RevenueCat** (`purchases_flutter`) vinculado a Google Play Console (productos de suscripción en modo sandbox/pruebas).
-- [ ] Sincronizar estado `isPremium` con Firestore (vía webhook/extensión oficial de RevenueCat para Firebase) y activar **Firestore Security Rules** para bloquear lectura de preguntas pagas a usuarios no premium.
-- [ ] Probar flujo completo: usuario anónimo → consume preguntas gratis → abre paywall → inicia sesión con Google → compra de prueba → desbloqueo inmediato → restaurar compras.
+- [x] Implementar lógica del límite gratuito leyendo `freeQuestionsLimit` desde `config/app` (inicialmente `17`, ajustable en cualquier momento).
+- [x] Mostrar indicador visual del cupo gratuito restante, disparar el **Paywall** contextual al llegar al límite o tocar una categoría bloqueada y **recuperar automáticamente el flujo** tras desbloquear.
+- [x] Conectar pantalla de **Paywall** con estados de carga, cancelación, error, precios reales de tienda (sin inventar precios) y botón funcional de **Restaurar compras** (también en Ajustes).
+- [x] Decisión de producto confirmada: **sin login obligatorio** (solo sesión anónima de Firebase + suscripción vinculada directamente a Google Play).
+- [x] Integrar SDK de **RevenueCat** (`purchases_flutter` v12) en `SubscriptionNotifier` listo para Android (`--dart-define=REVENUECAT_ANDROID_API_KEY=...`) + **Modo pruebas (Sandbox)** en debug/Chrome y guía de conexión en `tools/REVENUECAT_SETUP.md`.
+- [x] Mantener reglas de seguridad `firestore.rules` desplegadas (bloqueando lectura de `isFree == false` sin `isPremium == true`) y sincronización automática del catálogo al pasar a Premium.
+- [x] Verificar flujo completo con test end-to-end: categoría bloqueada `+18` → Paywall → compra de prueba → confirmación `+18` → apertura directa del mazo → estado `Plan Premium` y reinicio en Ajustes.
 
 **Qué se espera al terminar:**
-- Flujo completo de negocio funcionando de extremo a extremo en entorno de pruebas de Google Play.
+- Flujo completo de monetización probado en Chrome (Sandbox) y listo para conectar con la API Key de RevenueCat y Google Play Console al pasar a Android físico.
 
 ---
 
@@ -149,4 +149,6 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | 2026-12-24 | Fase 1 | Sistema de diseño cartoon/romántico, widgets 3D reutilizables, marco móvil para preview en Chrome, catálogo mock (6 categorías, 24 preguntas), navegación completa (`Splash`, `Home`, `Deck`, `Favoritas`, `Paywall`, `Ajustes` con `SharedPreferences`) y pruebas pasando. **Fase 1 completada.** |
 | 2026-12-24 | Fase 2 | `CardSwiper` físico izquierda/derecha con sello al arrastrar, deshacer/mezclar, `FeedbackService` (háptica + 3 sonidos `.wav`), 3 animaciones Lottie locales (`heart_pulse`, `heart_burst`, `celebration_stars`), favoritas persistidas con modo mazo deslizable, tests y build web OK. **Fase 2 completada.** |
 | 2026-12-24 | Rediseño UI/UX | Rediseño integral aplicado según especificación **Entre Dos**: paleta nocturna (`#241D2B`, `#623447`, `#F3B9C2`, `#FFF7F2`, `#E9C783`), tipografías `Fraunces` + `Plus Jakarta Sans` + `Nunito Sans`, logotipo entrelazado, 7 pantallas renovadas, *Modo lectura tranquila*, *Modo mesa*, *Deshacer* al quitar favoritas, confirmación `+18` y conteos reales. |
+| 2026-12-24 | Fase 3 | Proyecto Firebase `entre-dos-d84ce` vinculado (`android,web`), instalados `firebase_core`, `cloud_firestore` y `firebase_auth`, implementado `FirebaseBootstrap` (Auth anónima + persistencia offline), `FirestoreCatalogRepository`, `UserProgressRepository`, `firestore.rules`, `firestore.indexes.json` y script de carga masiva (`tools/seed_firestore.mjs` + `tools/catalog_seed.json`). Analyze, 5/5 tests y build web verificados. **Fase 3 completada.** |
+| 2026-12-26 | Fase 4 | Integrado `purchases_flutter` v12 (`SubscriptionNotifier` listo para RevenueCat/Google Play sin login obligatorio + modo Sandbox en debug/Chrome), Paywall con recuperación automática del mazo bloqueado, Restaurar compras en Paywall y Ajustes, barra de progreso continua en mazos de 100/500 preguntas, 500 preguntas en Firestore, guía `tools/REVENUECAT_SETUP.md`, 6/6 tests y build web OK. **Fase 4 completada.** |
 | 2026-12-24 | Diseño ilustrado | Nueva [portada y cartas](docs/entre-dos.png), seis ilustraciones de mazos, iconos de Android y web, fuentes locales y navegación adaptada al ancho disponible. Se añadió la opción de elegir un mazo al azar. |

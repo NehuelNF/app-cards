@@ -329,25 +329,45 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
                     if (!tableMode && !_isFinished && !compact)
                       Padding(
                         padding: const EdgeInsets.only(top: 18, bottom: 8),
-                        child: Row(
-                          children: List.generate(
-                            _deck.length,
-                            (i) => Expanded(
-                              child: Container(
-                                height: 4,
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 2,
+                        child: _deck.length <= 20
+                            ? Row(
+                                children: List.generate(
+                                  _deck.length,
+                                  (i) => Expanded(
+                                    child: Container(
+                                      height: 4,
+                                      margin: const EdgeInsets.symmetric(
+                                        horizontal: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: i <= _currentIndex
+                                            ? AppColors.rose
+                                            : AppColors.raised,
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                                decoration: BoxDecoration(
-                                  color: i <= _currentIndex
-                                      ? AppColors.rose
-                                      : AppColors.raised,
-                                  borderRadius: BorderRadius.circular(6),
+                              )
+                            : ClipRRect(
+                                borderRadius: BorderRadius.circular(6),
+                                child: SizedBox(
+                                  height: 5,
+                                  child: Stack(
+                                    fit: StackFit.expand,
+                                    children: [
+                                      Container(color: AppColors.raised),
+                                      FractionallySizedBox(
+                                        alignment: Alignment.centerLeft,
+                                        widthFactor:
+                                            ((_currentIndex + 1) / _deck.length)
+                                                .clamp(0.02, 1.0),
+                                        child: Container(color: AppColors.rose),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          ),
-                        ),
                       ),
                     SizedBox(height: compact ? 6 : 14),
                     Expanded(

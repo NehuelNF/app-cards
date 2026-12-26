@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/services/feedback_service.dart';
+import '../../../core/services/subscription_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/app_navigation.dart';
@@ -37,6 +38,8 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
     final quota = ref.watch(freeQuotaProvider);
+    final sub = ref.watch(subscriptionProvider);
+    final catalog = ref.watch(catalogProvider);
     final textTheme = Theme.of(context).textTheme;
 
     return SectionPage(
@@ -186,16 +189,18 @@ class SettingsScreen extends ConsumerWidget {
                 children: [
                   _SettingsLinkRow(
                     icon: Icons.restore_rounded,
-                    title: 'Restaurar compras',
-                    onTap: () {
+                    title: sub.isBusy
+                        ? 'Restaurando compras...'
+                        : 'Restaurar compras',
+                    onTap: () async {
+                      final result = await ref
+                          .read(subscriptionProvider.notifier)
+                          .restorePurchases();
+                      if (!context.mounted) return;
                       ScaffoldMessenger.of(context)
                         ..hideCurrentSnackBar()
                         ..showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'La restauración se conectará con Google Play Billing.',
-                            ),
-                          ),
+                          SnackBar(content: Text(result.message)),
                         );
                     },
                   ),
@@ -235,24 +240,47 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 20),
 
             Center(
-              child: AppTertiaryButton(
-                label: 'Reiniciar cupo gratuito (pruebas)',
-                onPressed: () {
-                  ref.read(freeQuotaProvider.notifier).resetForDemo();
-                  ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(
-                      const SnackBar(
-                        content: Text('Cupo gratuito reiniciado.'),
-                      ),
-                    );
-                },
+              child: Column(
+                children: [
+                  AppTertiaryButton(
+                    label: 'Reiniciar cupo gratuito (pruebas)',
+                    onPressed: () {
+                      ref.read(freeQuotaProvider.notifier).resetForDemo();
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          const SnackBar(
+                            content: Text('Cupo gratuito reiniciado.'),
+                          ),
+                        );
+                    },
+                  ),
+                  if (sub.isSandboxMode && quota.isPremium)
+                    AppTertiaryButton(
+                      label: 'Volver a plan gratuito (pruebas)',
+                      onPressed: () async {
+                        await ref
+                            .read(subscriptionProvider.notifier)
+                            .resetSandboxPremium();
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Modo pruebas: regresaste al plan gratuito.',
+                              ),
+                            ),
+                          );
+                      },
+                    ),
+                ],
               ),
             ),
             const SizedBox(height: 12),
             Center(
               child: Text(
-                '${AppConfig.brandWordmark} · v${AppConfig.appVersion}',
+                '${AppConfig.brandWordmark} · v${AppConfig.appVersion} · ${catalog.fromCloud ? "Nube" : "Local"}',
                 style: textTheme.bodyMedium,
               ),
             ),

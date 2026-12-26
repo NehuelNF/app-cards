@@ -49,6 +49,9 @@ app.*.map.json
 **/google-services.json
 **/GoogleService-Info.plist
 lib/firebase_options.dart
+tools/service-account*.json
+tools/node_modules/
+firebase-debug.log
 
 # Environment files
 .env

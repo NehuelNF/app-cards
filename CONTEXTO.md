@@ -1,6 +1,6 @@
 # Contexto General del Proyecto
 
-> **Estado:** Rediseño **Entre Dos** aplicado (Fases 0, 1 y 2 completas) — Listo para definir arquitectura de datos (sin BD / híbrida / Firebase) y avanzar a Fase 3  
+> **Estado:** Fase 4 completada (500 preguntas en Firestore + RevenueCat listo sin login obligatorio + Sandbox en Chrome) — Listo para Fase 5 (Branding Final, Analytics/Crashlytics y QA en Android)  
 > **Nombre del proyecto:** *Provisional:* **Entre Dos** (`entre dos.` — *Una pregunta. Mil conversaciones.*)  
 > **Plataforma inicial:** Android (MVP enfocado exclusivamente en Android)  
 > **Stack principal:** Flutter + Firebase + RevenueCat
@@ -22,7 +22,7 @@ El objetivo es ofrecer una experiencia **sin fricción**, visualmente divertida,
 | **Dinámica principal** | Ver pregunta en pantalla → responder en la vida real → deslizar tarjeta para la siguiente. |
 | **Origen del contenido** | 100% precargado y curado por el equipo en Firebase. Los usuarios **no** crean preguntas propias. |
 | **Acceso inicial** | **Sin registro obligatorio** al abrir la app (fricción cero mediante sesión anónima en segundo plano). |
-| **Inicio de sesión** | **Diferido:** se solicita iniciar sesión al momento de realizar una suscripción/microtransacción (o si el usuario quiere respaldar su cuenta), vinculando el progreso anónimo previo. |
+| **Inicio de sesión** | **Sin login obligatorio:** sesión anónima automática de Firebase y suscripción gestionada directamente por Google Play / RevenueCat (cero fricción). |
 | **Modelo gratuito** | Permite probar la app hasta un **límite configurable de preguntas gratuitas** (valor tentativo inicial: `17`, editable desde backend sin actualizar la app). Al llegar al límite o tocar una categoría bloqueada, muestra el Paywall. |
 | **Monetización** | **Suscripciones** para desbloquear todas las categorías y el catálogo completo de preguntas. |
 | **Plataforma MVP** | Lanzamiento enfocado en **Android**; durante el desarrollo se habilita **Web (Chrome)** para previsualizar en el navegador sin usar emuladores. |

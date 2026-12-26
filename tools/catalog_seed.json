@@ -1,0 +1,4077 @@
+{
+  "config": {
+    "freeQuestionsLimit": 17,
+    "freeLimitMode": "global",
+    "minSupportedVersion": "1.0.0"
+  },
+  "categories": [
+    {
+      "id": "rompehielos",
+      "title": "Rompehielos",
+      "subtitle": "Rían juntos",
+      "iconName": "auto_awesome",
+      "colorHex": "#792521",
+      "isPremium": false,
+      "isAdult": false,
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "conexion_profunda",
+      "title": "Conexión profunda",
+      "subtitle": "Más allá de todo",
+      "iconName": "favorite",
+      "colorHex": "#402064",
+      "isPremium": false,
+      "isAdult": false,
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "romanticas",
+      "title": "Románticas",
+      "subtitle": "Revivir momentos",
+      "iconName": "mail",
+      "colorHex": "#851D45",
+      "isPremium": false,
+      "isAdult": false,
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "futuro_metas",
+      "title": "Futuro y metas",
+      "subtitle": "Soñar en grande",
+      "iconName": "explore",
+      "colorHex": "#0F4157",
+      "isPremium": true,
+      "isAdult": false,
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "picantes",
+      "title": "Picantes +18",
+      "subtitle": "En confianza",
+      "iconName": "fire",
+      "colorHex": "#750B1F",
+      "isPremium": true,
+      "isAdult": true,
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "modo_mixto",
+      "title": "Modo mixto",
+      "subtitle": "Una sorpresa",
+      "iconName": "shuffle",
+      "colorHex": "#282965",
+      "isPremium": true,
+      "isAdult": false,
+      "order": 6,
+      "active": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_romp_1",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál fue el último video o meme que te hizo reír hasta llorar?",
+      "isFree": true,
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "q_romp_2",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras teletransportarte a cualquier restaurante del mundo ahora mismo, ¿a cuál iríamos?",
+      "isFree": true,
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "q_romp_3",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu comida favorita que podrías comer todos los días sin aburrirte?",
+      "isFree": true,
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "q_romp_4",
+      "categoryId": "rompehielos",
+      "text": "¿Qué manía rara tienes que casi nadie conoce?",
+      "isFree": true,
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "q_romp_5",
+      "categoryId": "rompehielos",
+      "text": "Si ganaras la lotería mañana, ¿qué sería lo primero ridículo que te comprarías?",
+      "isFree": true,
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "q_romp_6",
+      "categoryId": "rompehielos",
+      "text": "¿Eres más de equipo madrugador o equipo nocturno?",
+      "isFree": true,
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "q_romp_7",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál ha sido el viaje más divertido o caótico de tu vida?",
+      "isFree": true,
+      "order": 7,
+      "active": true
+    },
+    {
+      "id": "q_romp_8",
+      "categoryId": "rompehielos",
+      "text": "Si nuestra relación fuera una serie de televisión, ¿qué género tendría y cómo se llamaría?",
+      "isFree": true,
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "q_romp_9",
+      "categoryId": "rompehielos",
+      "text": "¿Qué canción te sabes de memoria aunque te dé un poco de vergüenza admitirlo?",
+      "isFree": true,
+      "order": 9,
+      "active": true
+    },
+    {
+      "id": "q_romp_10",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es el talento inútil más raro que tienes?",
+      "isFree": true,
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "q_romp_11",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras tener un superpoder solo para hacer la vida más cómoda, ¿cuál elegirías?",
+      "isFree": true,
+      "order": 11,
+      "active": true
+    },
+    {
+      "id": "q_romp_12",
+      "categoryId": "rompehielos",
+      "text": "¿Prefieres vacaciones en la playa sin hacer nada o en la ciudad caminando todo el día?",
+      "isFree": true,
+      "order": 12,
+      "active": true
+    },
+    {
+      "id": "q_romp_13",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál fue tu apodo más chistoso cuando eras niño/a?",
+      "isFree": true,
+      "order": 13,
+      "active": true
+    },
+    {
+      "id": "q_romp_14",
+      "categoryId": "rompehielos",
+      "text": "¿Qué película has visto más veces en tu vida?",
+      "isFree": true,
+      "order": 14,
+      "active": true
+    },
+    {
+      "id": "q_romp_15",
+      "categoryId": "rompehielos",
+      "text": "Si tuvieras que comer solo un postre por el resto del año, ¿cuál sería?",
+      "isFree": true,
+      "order": 15,
+      "active": true
+    },
+    {
+      "id": "q_romp_16",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es la compra impulsiva más extraña que has hecho?",
+      "isFree": true,
+      "order": 16,
+      "active": true
+    },
+    {
+      "id": "q_romp_17",
+      "categoryId": "rompehielos",
+      "text": "¿Qué olor cotidiano te encanta aunque a otras personas les parezca raro?",
+      "isFree": true,
+      "order": 17,
+      "active": true
+    },
+    {
+      "id": "q_romp_18",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras cenar con cualquier personaje ficticio, ¿a quién invitarías?",
+      "isFree": true,
+      "order": 18,
+      "active": true
+    },
+    {
+      "id": "q_romp_19",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu combinación de comida \"rara\" favorita?",
+      "isFree": true,
+      "order": 19,
+      "active": true
+    },
+    {
+      "id": "q_romp_20",
+      "categoryId": "rompehielos",
+      "text": "¿Qué serie empezaste y te enganchó tanto que perdiste la noción del tiempo?",
+      "isFree": true,
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "q_romp_21",
+      "categoryId": "rompehielos",
+      "text": "¿Qué es lo más gracioso que te pasó esta semana?",
+      "isFree": true,
+      "order": 21,
+      "active": true
+    },
+    {
+      "id": "q_romp_22",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras vivir dentro del universo de un videojuego o película, ¿cuál elegirías?",
+      "isFree": true,
+      "order": 22,
+      "active": true
+    },
+    {
+      "id": "q_romp_23",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu bebida favorita para un día lluvioso?",
+      "isFree": true,
+      "order": 23,
+      "active": true
+    },
+    {
+      "id": "q_romp_24",
+      "categoryId": "rompehielos",
+      "text": "¿Qué tarea del hogar odias hacer más que cualquier otra?",
+      "isFree": true,
+      "order": 24,
+      "active": true
+    },
+    {
+      "id": "q_romp_25",
+      "categoryId": "rompehielos",
+      "text": "¿Qué tarea del hogar en realidad te relaja hacer?",
+      "isFree": true,
+      "order": 25,
+      "active": true
+    },
+    {
+      "id": "q_romp_26",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál fue tu primer crush famoso o de caricatura?",
+      "isFree": true,
+      "order": 26,
+      "active": true
+    },
+    {
+      "id": "q_romp_27",
+      "categoryId": "rompehielos",
+      "text": "Si fueras un animal por un día, ¿cuál serías y qué harías?",
+      "isFree": true,
+      "order": 27,
+      "active": true
+    },
+    {
+      "id": "q_romp_28",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu plan perfecto para un domingo sin compromisos?",
+      "isFree": true,
+      "order": 28,
+      "active": true
+    },
+    {
+      "id": "q_romp_29",
+      "categoryId": "rompehielos",
+      "text": "¿Prefieres el frío con mantita o el calor con sol?",
+      "isFree": true,
+      "order": 29,
+      "active": true
+    },
+    {
+      "id": "q_romp_30",
+      "categoryId": "rompehielos",
+      "text": "¿Qué cosa pequeña te mejora el humor en menos de cinco segundos?",
+      "isFree": true,
+      "order": 30,
+      "active": true
+    },
+    {
+      "id": "q_romp_31",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es el peor corte de pelo o moda que usaste alguna vez?",
+      "isFree": true,
+      "order": 31,
+      "active": true
+    },
+    {
+      "id": "q_romp_32",
+      "categoryId": "rompehielos",
+      "text": "Si hoy abriéramos un negocio completamente loco juntos, ¿de qué sería?",
+      "isFree": true,
+      "order": 32,
+      "active": true
+    },
+    {
+      "id": "q_romp_33",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu juego de mesa o juego de cartas favorito?",
+      "isFree": true,
+      "order": 33,
+      "active": true
+    },
+    {
+      "id": "q_romp_34",
+      "categoryId": "rompehielos",
+      "text": "¿Qué canción te pone de buen humor automáticamente apenas suena?",
+      "isFree": true,
+      "order": 34,
+      "active": true
+    },
+    {
+      "id": "q_romp_35",
+      "categoryId": "rompehielos",
+      "text": "¿Prefieres improvisar los planes o tener todo organizado al minuto?",
+      "isFree": true,
+      "order": 35,
+      "active": true
+    },
+    {
+      "id": "q_romp_36",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es el lugar más bonito que has visitado hasta ahora?",
+      "isFree": true,
+      "order": 36,
+      "active": true
+    },
+    {
+      "id": "q_romp_37",
+      "categoryId": "rompehielos",
+      "text": "¿Qué sabor de helado jamás probarías?",
+      "isFree": true,
+      "order": 37,
+      "active": true
+    },
+    {
+      "id": "q_romp_38",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu chiste malo favorito?",
+      "isFree": true,
+      "order": 38,
+      "active": true
+    },
+    {
+      "id": "q_romp_39",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras aprender a tocar cualquier instrumento al instante, ¿cuál elegirías?",
+      "isFree": true,
+      "order": 39,
+      "active": true
+    },
+    {
+      "id": "q_romp_40",
+      "categoryId": "rompehielos",
+      "text": "¿Qué objeto tuyo salvarías primero si tuvieras que salir corriendo de casa?",
+      "isFree": true,
+      "order": 40,
+      "active": true
+    },
+    {
+      "id": "q_romp_41",
+      "categoryId": "rompehielos",
+      "text": "¿Eres de los que ven los avances de películas o prefieres no saber nada?",
+      "isFree": true,
+      "order": 41,
+      "active": true
+    },
+    {
+      "id": "q_romp_42",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu snack nocturno infalible?",
+      "isFree": true,
+      "order": 42,
+      "active": true
+    },
+    {
+      "id": "q_romp_43",
+      "categoryId": "rompehielos",
+      "text": "¿Qué deporte o actividad te gustaría probar aunque creas que serías malísimo/a?",
+      "isFree": true,
+      "order": 43,
+      "active": true
+    },
+    {
+      "id": "q_romp_44",
+      "categoryId": "rompehielos",
+      "text": "Si tuvieras que participar en un reality show, ¿en cuál sobrevivirías mejor?",
+      "isFree": true,
+      "order": 44,
+      "active": true
+    },
+    {
+      "id": "q_romp_45",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál ha sido el regalo más original que has recibido en tu vida?",
+      "isFree": true,
+      "order": 45,
+      "active": true
+    },
+    {
+      "id": "q_romp_46",
+      "categoryId": "rompehielos",
+      "text": "¿Prefieres mensajes de texto, notas de voz largas o llamadas telefónicas?",
+      "isFree": true,
+      "order": 46,
+      "active": true
+    },
+    {
+      "id": "q_romp_47",
+      "categoryId": "rompehielos",
+      "text": "¿Qué emoji usas tanto que ya es prácticamente tu firma personal?",
+      "isFree": true,
+      "order": 47,
+      "active": true
+    },
+    {
+      "id": "q_romp_48",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu estación del año favorita y por qué?",
+      "isFree": true,
+      "order": 48,
+      "active": true
+    },
+    {
+      "id": "q_romp_49",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras cambiar tu nombre por un día, ¿cómo te llamarías?",
+      "isFree": true,
+      "order": 49,
+      "active": true
+    },
+    {
+      "id": "q_romp_50",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es la anécdota más vergonzosa de la escuela que ahora te da risa?",
+      "isFree": true,
+      "order": 50,
+      "active": true
+    },
+    {
+      "id": "q_romp_51",
+      "categoryId": "rompehielos",
+      "text": "¿Qué bebida prefieres: café, té, chocolate caliente o jugo?",
+      "isFree": true,
+      "order": 51,
+      "active": true
+    },
+    {
+      "id": "q_romp_52",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es el dato curioso más random que te sabes?",
+      "isFree": true,
+      "order": 52,
+      "active": true
+    },
+    {
+      "id": "q_romp_53",
+      "categoryId": "rompehielos",
+      "text": "Si tuvieras que cocinar un plato para impresionar a un chef, ¿qué prepararías?",
+      "isFree": true,
+      "order": 53,
+      "active": true
+    },
+    {
+      "id": "q_romp_54",
+      "categoryId": "rompehielos",
+      "text": "¿Eres de leer libros físicos, digitales o escuchar audiolibros?",
+      "isFree": true,
+      "order": 54,
+      "active": true
+    },
+    {
+      "id": "q_romp_55",
+      "categoryId": "rompehielos",
+      "text": "¿Qué moda del pasado te gustaría que volviera?",
+      "isFree": true,
+      "order": 55,
+      "active": true
+    },
+    {
+      "id": "q_romp_56",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu lugar favorito de la casa para descansar?",
+      "isFree": true,
+      "order": 56,
+      "active": true
+    },
+    {
+      "id": "q_romp_57",
+      "categoryId": "rompehielos",
+      "text": "¿Qué caricatura de tu infancia todavía verías con gusto?",
+      "isFree": true,
+      "order": 57,
+      "active": true
+    },
+    {
+      "id": "q_romp_58",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras viajar en el tiempo solo por 24 horas, ¿irías al pasado o al futuro?",
+      "isFree": true,
+      "order": 58,
+      "active": true
+    },
+    {
+      "id": "q_romp_59",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es la mejor comida callejera que has probado?",
+      "isFree": true,
+      "order": 59,
+      "active": true
+    },
+    {
+      "id": "q_romp_60",
+      "categoryId": "rompehielos",
+      "text": "¿Tienes algún miedo gracioso o completamente irracional?",
+      "isFree": true,
+      "order": 60,
+      "active": true
+    },
+    {
+      "id": "q_romp_61",
+      "categoryId": "rompehielos",
+      "text": "¿Qué es algo que todo el mundo ama pero a ti simplemente no te convence?",
+      "isFree": true,
+      "order": 61,
+      "active": true
+    },
+    {
+      "id": "q_romp_62",
+      "categoryId": "rompehielos",
+      "text": "¿Y algo que a casi nadie le gusta pero a ti te encanta?",
+      "isFree": true,
+      "order": 62,
+      "active": true
+    },
+    {
+      "id": "q_romp_63",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál fue el primer concierto o evento en vivo al que fuiste?",
+      "isFree": true,
+      "order": 63,
+      "active": true
+    },
+    {
+      "id": "q_romp_64",
+      "categoryId": "rompehielos",
+      "text": "¿Qué idioma te gustaría hablar con fluidez de la noche a la mañana?",
+      "isFree": true,
+      "order": 64,
+      "active": true
+    },
+    {
+      "id": "q_romp_65",
+      "categoryId": "rompehielos",
+      "text": "Si hoy tuvieras que elegir una mascota exótica completamente inofensiva, ¿cuál sería?",
+      "isFree": true,
+      "order": 65,
+      "active": true
+    },
+    {
+      "id": "q_romp_66",
+      "categoryId": "rompehielos",
+      "text": "¿Prefieres salir a cenar fuera o pedir comida a domicilio y ver películas?",
+      "isFree": true,
+      "order": 66,
+      "active": true
+    },
+    {
+      "id": "q_romp_67",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es el récord personal más raro del que estás orgulloso/a?",
+      "isFree": true,
+      "order": 67,
+      "active": true
+    },
+    {
+      "id": "q_romp_68",
+      "categoryId": "rompehielos",
+      "text": "¿Qué app de tu teléfono usas más de lo que te gustaría admitir?",
+      "isFree": true,
+      "order": 68,
+      "active": true
+    },
+    {
+      "id": "q_romp_69",
+      "categoryId": "rompehielos",
+      "text": "¿Qué es lo primero que haces apenas te despiertas por la mañana?",
+      "isFree": true,
+      "order": 69,
+      "active": true
+    },
+    {
+      "id": "q_romp_70",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu fiesta o celebración favorita del año?",
+      "isFree": true,
+      "order": 70,
+      "active": true
+    },
+    {
+      "id": "q_romp_71",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras eliminar una sola molestia cotidiana del mundo (como el tráfico), ¿cuál quitarías?",
+      "isFree": true,
+      "order": 71,
+      "active": true
+    },
+    {
+      "id": "q_romp_72",
+      "categoryId": "rompehielos",
+      "text": "¿Prefieres dulce o salado cuando tienes antojo?",
+      "isFree": true,
+      "order": 72,
+      "active": true
+    },
+    {
+      "id": "q_romp_73",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál ha sido el sueño más absurdo que recuerdas haber tenido?",
+      "isFree": true,
+      "order": 73,
+      "active": true
+    },
+    {
+      "id": "q_romp_74",
+      "categoryId": "rompehielos",
+      "text": "¿Qué personaje de serie o película crees que se parece más a tu personalidad?",
+      "isFree": true,
+      "order": 74,
+      "active": true
+    },
+    {
+      "id": "q_romp_75",
+      "categoryId": "rompehielos",
+      "text": "¿Y qué personaje crees que se parece más a mí?",
+      "isFree": true,
+      "order": 75,
+      "active": true
+    },
+    {
+      "id": "q_romp_76",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es la cosa más espontánea que has hecho en tu vida?",
+      "isFree": true,
+      "order": 76,
+      "active": true
+    },
+    {
+      "id": "q_romp_77",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras tener entradas gratis de por vida para un tipo de evento, ¿cuál elegirías?",
+      "isFree": true,
+      "order": 77,
+      "active": true
+    },
+    {
+      "id": "q_romp_78",
+      "categoryId": "rompehielos",
+      "text": "¿Qué comida de tu infancia te trae los mejores recuerdos?",
+      "isFree": true,
+      "order": 78,
+      "active": true
+    },
+    {
+      "id": "q_romp_79",
+      "categoryId": "rompehielos",
+      "text": "¿Te consideras buen copiloto en un viaje por carretera o te duermes a los diez minutos?",
+      "isFree": true,
+      "order": 79,
+      "active": true
+    },
+    {
+      "id": "q_romp_80",
+      "categoryId": "rompehielos",
+      "text": "¿Qué playlist pondrías si hiciéramos un viaje largo en auto ahora mismo?",
+      "isFree": true,
+      "order": 80,
+      "active": true
+    },
+    {
+      "id": "q_romp_81",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu excusa favorita cuando no tienes ganas de salir de casa?",
+      "isFree": true,
+      "order": 81,
+      "active": true
+    },
+    {
+      "id": "q_romp_82",
+      "categoryId": "rompehielos",
+      "text": "¿Qué palabra o expresión repites todo el tiempo sin darte cuenta?",
+      "isFree": true,
+      "order": 82,
+      "active": true
+    },
+    {
+      "id": "q_romp_83",
+      "categoryId": "rompehielos",
+      "text": "Si tuvieras que dar una charla de 30 minutos sin prepararte sobre un tema, ¿de qué hablarías?",
+      "isFree": true,
+      "order": 83,
+      "active": true
+    },
+    {
+      "id": "q_romp_84",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu tienda favorita en la que siempre terminas comprando cosas que no necesitabas?",
+      "isFree": true,
+      "order": 84,
+      "active": true
+    },
+    {
+      "id": "q_romp_85",
+      "categoryId": "rompehielos",
+      "text": "¿Prefieres los parques de diversiones con montañas rusas extremas o un paseo tranquilo por un museo?",
+      "isFree": true,
+      "order": 85,
+      "active": true
+    },
+    {
+      "id": "q_romp_86",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál fue el juguete que más amabas cuando eras pequeño/a?",
+      "isFree": true,
+      "order": 86,
+      "active": true
+    },
+    {
+      "id": "q_romp_87",
+      "categoryId": "rompehielos",
+      "text": "¿Qué hábito raro tienes al dormir (como sacar un pie de la cobija o usar mil almohadas)?",
+      "isFree": true,
+      "order": 87,
+      "active": true
+    },
+    {
+      "id": "q_romp_88",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es el mejor cumplido inesperado que un desconocido te ha hecho?",
+      "isFree": true,
+      "order": 88,
+      "active": true
+    },
+    {
+      "id": "q_romp_89",
+      "categoryId": "rompehielos",
+      "text": "Si pudiéramos intercambiar vidas por un día, ¿qué sería lo primero que harías siendo yo?",
+      "isFree": true,
+      "order": 89,
+      "active": true
+    },
+    {
+      "id": "q_romp_90",
+      "categoryId": "rompehielos",
+      "text": "¿Qué fruta consideras totalmente infravalorada?",
+      "isFree": true,
+      "order": 90,
+      "active": true
+    },
+    {
+      "id": "q_romp_91",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es el peor chiste o frase de conquista que has escuchado?",
+      "isFree": true,
+      "order": 91,
+      "active": true
+    },
+    {
+      "id": "q_romp_92",
+      "categoryId": "rompehielos",
+      "text": "¿Te gusta celebrar tu cumpleaños en grande o prefieres algo íntimo y tranquilo?",
+      "isFree": true,
+      "order": 92,
+      "active": true
+    },
+    {
+      "id": "q_romp_93",
+      "categoryId": "rompehielos",
+      "text": "¿Qué habilidad práctica (como cocinar, arreglar cosas o bailar) te gustaría dominar mejor?",
+      "isFree": true,
+      "order": 93,
+      "active": true
+    },
+    {
+      "id": "q_romp_94",
+      "categoryId": "rompehielos",
+      "text": "Si tuvieras que vivir un mes entero sin internet, ¿con qué te entretendrías?",
+      "isFree": true,
+      "order": 94,
+      "active": true
+    },
+    {
+      "id": "q_romp_95",
+      "categoryId": "rompehielos",
+      "text": "¿Cuál es tu forma favorita de consentirte después de una semana pesada?",
+      "isFree": true,
+      "order": 95,
+      "active": true
+    },
+    {
+      "id": "q_romp_96",
+      "categoryId": "rompehielos",
+      "text": "¿Qué cosa nuestra te hace reír cada vez que la recuerdas?",
+      "isFree": true,
+      "order": 96,
+      "active": true
+    },
+    {
+      "id": "q_romp_97",
+      "categoryId": "rompehielos",
+      "text": "Si pudieras elegir el clima perfecto para mañana, ¿cómo sería?",
+      "isFree": true,
+      "order": 97,
+      "active": true
+    },
+    {
+      "id": "q_romp_98",
+      "categoryId": "rompehielos",
+      "text": "¿Qué aventura sencilla podríamos hacer este fin de semana que nunca hayamos probado?",
+      "isFree": true,
+      "order": 98,
+      "active": true
+    },
+    {
+      "id": "q_romp_99",
+      "categoryId": "rompehielos",
+      "text": "¿Qué primera impresión crees que das cuando conoces a alguien nuevo?",
+      "isFree": true,
+      "order": 99,
+      "active": true
+    },
+    {
+      "id": "q_romp_100",
+      "categoryId": "rompehielos",
+      "text": "¿Qué pregunta divertida te encantaría hacerme tú ahora mismo?",
+      "isFree": true,
+      "order": 100,
+      "active": true
+    },
+    {
+      "id": "q_prof_1",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuál ha sido el momento de tu vida que más transformó la persona que eres hoy?",
+      "isFree": true,
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "q_prof_2",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es algo que te cuesta pedirle a los demás aunque lo necesites mucho?",
+      "isFree": true,
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "q_prof_3",
+      "categoryId": "conexion_profunda",
+      "text": "¿En qué momentos te sientes verdaderamente comprendido/a por mí?",
+      "isFree": true,
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "q_prof_4",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuál es el miedo más grande que rara vez compartes en voz alta?",
+      "isFree": true,
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "q_prof_5",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué aprendiste sobre el amor observando a tu familia cuando eras niño/a?",
+      "isFree": true,
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "q_prof_6",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué parte de tu historia personal sientes que todavía estás sanando?",
+      "isFree": true,
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "q_prof_7",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuándo fue la última vez que lloraste y qué te ayudó a sentirte mejor?",
+      "isFree": true,
+      "order": 7,
+      "active": true
+    },
+    {
+      "id": "q_prof_8",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué necesitas de mí cuando estás pasando por un momento de tristeza o ansiedad?",
+      "isFree": true,
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "q_prof_9",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuál es la herida emocional del pasado que más cuidado requiere en tu presente?",
+      "isFree": true,
+      "order": 9,
+      "active": true
+    },
+    {
+      "id": "q_prof_10",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué valor personal consideras absolutamente innegociable en tu vida?",
+      "isFree": true,
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "q_prof_11",
+      "categoryId": "conexion_profunda",
+      "text": "¿En qué momento sentiste que realmente podías bajar la guardia conmigo?",
+      "isFree": true,
+      "order": 11,
+      "active": true
+    },
+    {
+      "id": "q_prof_12",
+      "categoryId": "conexion_profunda",
+      "text": "¿Hay alguna parte de ti que a veces sientes que escondes por miedo al rechazo?",
+      "isFree": true,
+      "order": 12,
+      "active": true
+    },
+    {
+      "id": "q_prof_13",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué experiencia difícil te dio una fortaleza que antes no sabías que tenías?",
+      "isFree": true,
+      "order": 13,
+      "active": true
+    },
+    {
+      "id": "q_prof_14",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué significa para ti sentirte emocionalmente seguro/a dentro de una relación?",
+      "isFree": true,
+      "order": 14,
+      "active": true
+    },
+    {
+      "id": "q_prof_15",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo prefieres que manejemos los desacuerdos para no herirnos innecesariamente?",
+      "isFree": true,
+      "order": 15,
+      "active": true
+    },
+    {
+      "id": "q_prof_16",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuál es el recuerdo de tu infancia que más marcó tu forma de ver el mundo?",
+      "isFree": true,
+      "order": 16,
+      "active": true
+    },
+    {
+      "id": "q_prof_17",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué cosa sobre mí te gustaría entender mucho más a fondo?",
+      "isFree": true,
+      "order": 17,
+      "active": true
+    },
+    {
+      "id": "q_prof_18",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te da más paz mental cuando sientes que todo a tu alrededor va demasiado rápido?",
+      "isFree": true,
+      "order": 18,
+      "active": true
+    },
+    {
+      "id": "q_prof_19",
+      "categoryId": "conexion_profunda",
+      "text": "¿De qué logro interno o superación personal te sientes más orgulloso/a?",
+      "isFree": true,
+      "order": 19,
+      "active": true
+    },
+    {
+      "id": "q_prof_20",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué creencia sobre ti mismo/a has tenido que desaprender con los años?",
+      "isFree": true,
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "q_prof_21",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuándo te sientes más vulnerable y qué puedo hacer yo para cuidarte en ese instante?",
+      "isFree": true,
+      "order": 21,
+      "active": true
+    },
+    {
+      "id": "q_prof_22",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué importancia tiene el perdón en tu vida y qué te cuesta más perdonar?",
+      "isFree": true,
+      "order": 22,
+      "active": true
+    },
+    {
+      "id": "q_prof_23",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué relación de tu pasado (amistad, familia o pareja) te dejó la lección más valiosa?",
+      "isFree": true,
+      "order": 23,
+      "active": true
+    },
+    {
+      "id": "q_prof_24",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué emoción te resulta más difícil expresar abiertamente?",
+      "isFree": true,
+      "order": 24,
+      "active": true
+    },
+    {
+      "id": "q_prof_25",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te hace sentir verdaderamente visto/a y escuchado/a en una conversación?",
+      "isFree": true,
+      "order": 25,
+      "active": true
+    },
+    {
+      "id": "q_prof_26",
+      "categoryId": "conexion_profunda",
+      "text": "¿Alguna vez sientes presión por cumplir expectativas de otras personas? ¿Cuáles?",
+      "isFree": true,
+      "order": 26,
+      "active": true
+    },
+    {
+      "id": "q_prof_27",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es algo que te gustaría que nunca demos por sentado entre nosotros?",
+      "isFree": true,
+      "order": 27,
+      "active": true
+    },
+    {
+      "id": "q_prof_28",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo te das cuenta de que necesitas tiempo a solas para recargar energías?",
+      "isFree": true,
+      "order": 28,
+      "active": true
+    },
+    {
+      "id": "q_prof_29",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es lo más valiente que has hecho a nivel emocional?",
+      "isFree": true,
+      "order": 29,
+      "active": true
+    },
+    {
+      "id": "q_prof_30",
+      "categoryId": "conexion_profunda",
+      "text": "¿De qué manera sientes que yo te ayudo a ser una mejor versión de ti?",
+      "isFree": true,
+      "order": 30,
+      "active": true
+    },
+    {
+      "id": "q_prof_31",
+      "categoryId": "conexion_profunda",
+      "text": "¿Hay algún tema sobre el que a veces evitas hablar conmigo por temor a incomodarme?",
+      "isFree": true,
+      "order": 31,
+      "active": true
+    },
+    {
+      "id": "q_prof_32",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué significado tiene la lealtad para ti más allá de lo evidente?",
+      "isFree": true,
+      "order": 32,
+      "active": true
+    },
+    {
+      "id": "q_prof_33",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo ha cambiado tu definición de felicidad en los últimos cinco años?",
+      "isFree": true,
+      "order": 33,
+      "active": true
+    },
+    {
+      "id": "q_prof_34",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es lo que más agradeces de tu vida en este preciso momento?",
+      "isFree": true,
+      "order": 34,
+      "active": true
+    },
+    {
+      "id": "q_prof_35",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué consejo le darías a tu yo de hace diez años?",
+      "isFree": true,
+      "order": 35,
+      "active": true
+    },
+    {
+      "id": "q_prof_36",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué parte de tu carácter te costó más aceptar y querer?",
+      "isFree": true,
+      "order": 36,
+      "active": true
+    },
+    {
+      "id": "q_prof_37",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué señal tuya debería aprender a reconocer cuando estás mal pero dices \"estoy bien\"?",
+      "isFree": true,
+      "order": 37,
+      "active": true
+    },
+    {
+      "id": "q_prof_38",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué experiencia te hizo sentir realmente orgulloso/a de tu propia sensibilidad?",
+      "isFree": true,
+      "order": 38,
+      "active": true
+    },
+    {
+      "id": "q_prof_39",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuál es una duda existencial o pregunta sobre la vida que te suele rondar la mente?",
+      "isFree": true,
+      "order": 39,
+      "active": true
+    },
+    {
+      "id": "q_prof_40",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo sientes que te comunicas mejor cuando estás enojado/a o frustrado/a?",
+      "isFree": true,
+      "order": 40,
+      "active": true
+    },
+    {
+      "id": "q_prof_41",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué gesto mío te demuestra respeto incluso cuando no estamos de acuerdo?",
+      "isFree": true,
+      "order": 41,
+      "active": true
+    },
+    {
+      "id": "q_prof_42",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es algo que admiras de tus padres o cuidadores, y qué decides hacer diferente?",
+      "isFree": true,
+      "order": 42,
+      "active": true
+    },
+    {
+      "id": "q_prof_43",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué tipo de apoyo te reconforta más: soluciones prácticas, un abrazo en silencio o que solo te escuche?",
+      "isFree": true,
+      "order": 43,
+      "active": true
+    },
+    {
+      "id": "q_prof_44",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuándo sientes que estamos más sincronizados emocionalmente?",
+      "isFree": true,
+      "order": 44,
+      "active": true
+    },
+    {
+      "id": "q_prof_45",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te asusta más perder en la vida?",
+      "isFree": true,
+      "order": 45,
+      "active": true
+    },
+    {
+      "id": "q_prof_46",
+      "categoryId": "conexion_profunda",
+      "text": "¿Hay algún sueño viejo que dejaste atrás y todavía te despierta nostalgia?",
+      "isFree": true,
+      "order": 46,
+      "active": true
+    },
+    {
+      "id": "q_prof_47",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te hace sentir que una conversación realmente valió la pena?",
+      "isFree": true,
+      "order": 47,
+      "active": true
+    },
+    {
+      "id": "q_prof_48",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué límite personal has aprendido a poner que mejoró tu bienestar?",
+      "isFree": true,
+      "order": 48,
+      "active": true
+    },
+    {
+      "id": "q_prof_49",
+      "categoryId": "conexion_profunda",
+      "text": "¿En qué aspectos de tu vida sientes que todavía estás descubriendo quién eres?",
+      "isFree": true,
+      "order": 49,
+      "active": true
+    },
+    {
+      "id": "q_prof_50",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo puedo hacerte sentir más apoyado/a en tus días más pesados?",
+      "isFree": true,
+      "order": 50,
+      "active": true
+    },
+    {
+      "id": "q_prof_51",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué momento difícil compartimos que nos fortaleció como pareja?",
+      "isFree": true,
+      "order": 51,
+      "active": true
+    },
+    {
+      "id": "q_prof_52",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es algo que nadie suele preguntarte pero te encantaría que te preguntaran?",
+      "isFree": true,
+      "order": 52,
+      "active": true
+    },
+    {
+      "id": "q_prof_53",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo manejas la culpa cuando cometes un error con alguien que amas?",
+      "isFree": true,
+      "order": 53,
+      "active": true
+    },
+    {
+      "id": "q_prof_54",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué papel juega la espiritualidad, la filosofía o el propósito en tu día a día?",
+      "isFree": true,
+      "order": 54,
+      "active": true
+    },
+    {
+      "id": "q_prof_55",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué cosa te hace sentir profundamente conectado/a con la vida?",
+      "isFree": true,
+      "order": 55,
+      "active": true
+    },
+    {
+      "id": "q_prof_56",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuál es tu mayor inseguridad actualmente y cómo puedo acompañarte con ella?",
+      "isFree": true,
+      "order": 56,
+      "active": true
+    },
+    {
+      "id": "q_prof_57",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te cuesta más soltar: el control, el pasado o la preocupación por el futuro?",
+      "isFree": true,
+      "order": 57,
+      "active": true
+    },
+    {
+      "id": "q_prof_58",
+      "categoryId": "conexion_profunda",
+      "text": "¿En qué momentos sientes más gratitud hacia ti mismo/a?",
+      "isFree": true,
+      "order": 58,
+      "active": true
+    },
+    {
+      "id": "q_prof_59",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué conversación pendiente o pensamiento guardado te gustaría compartir hoy sin filtros?",
+      "isFree": true,
+      "order": 59,
+      "active": true
+    },
+    {
+      "id": "q_prof_60",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo distingues entre un simple mal día y algo más profundo que necesitas atender?",
+      "isFree": true,
+      "order": 60,
+      "active": true
+    },
+    {
+      "id": "q_prof_61",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué cualidad humana valoras por encima de casi todas las demás?",
+      "isFree": true,
+      "order": 61,
+      "active": true
+    },
+    {
+      "id": "q_prof_62",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuándo te sientes más auténtico/a y libre de máscaras?",
+      "isFree": true,
+      "order": 62,
+      "active": true
+    },
+    {
+      "id": "q_prof_63",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué experiencia te enseñó el verdadero valor de la paciencia?",
+      "isFree": true,
+      "order": 63,
+      "active": true
+    },
+    {
+      "id": "q_prof_64",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te duele ver en el mundo actual que te gustaría poder cambiar?",
+      "isFree": true,
+      "order": 64,
+      "active": true
+    },
+    {
+      "id": "q_prof_65",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué persona fuera de nuestra relación ha influido más positivamente en tu corazón?",
+      "isFree": true,
+      "order": 65,
+      "active": true
+    },
+    {
+      "id": "q_prof_66",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo te gusta reparar la conexión conmigo después de una discusión?",
+      "isFree": true,
+      "order": 66,
+      "active": true
+    },
+    {
+      "id": "q_prof_67",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te hace sentir amado/a incluso en los días en los que no te sientes en tu mejor versión?",
+      "isFree": true,
+      "order": 67,
+      "active": true
+    },
+    {
+      "id": "q_prof_68",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué aspecto de nuestra comunicación crees que funciona increíble y cuál podemos pulir?",
+      "isFree": true,
+      "order": 68,
+      "active": true
+    },
+    {
+      "id": "q_prof_69",
+      "categoryId": "conexion_profunda",
+      "text": "¿Alguna vez has sentido soledad incluso estando rodeado/a de gente? ¿Cómo fue?",
+      "isFree": true,
+      "order": 69,
+      "active": true
+    },
+    {
+      "id": "q_prof_70",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te ayuda a mantener la calma cuando la incertidumbre te abruma?",
+      "isFree": true,
+      "order": 70,
+      "active": true
+    },
+    {
+      "id": "q_prof_71",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué significa para ti la palabra \"compromiso\" en lo cotidiano?",
+      "isFree": true,
+      "order": 71,
+      "active": true
+    },
+    {
+      "id": "q_prof_72",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué recuerdo te gustaría atesorar para siempre aunque pasen cincuenta años?",
+      "isFree": true,
+      "order": 72,
+      "active": true
+    },
+    {
+      "id": "q_prof_73",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo te gustaría que te recuerden las personas que más te conocen?",
+      "isFree": true,
+      "order": 73,
+      "active": true
+    },
+    {
+      "id": "q_prof_74",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te enseña el silencio cuando estamos juntos sin hablar?",
+      "isFree": true,
+      "order": 74,
+      "active": true
+    },
+    {
+      "id": "q_prof_75",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué parte de tu personalidad crees que solo yo conozco de verdad?",
+      "isFree": true,
+      "order": 75,
+      "active": true
+    },
+    {
+      "id": "q_prof_76",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es algo que perdonaste hace tiempo y te liberó por dentro?",
+      "isFree": true,
+      "order": 76,
+      "active": true
+    },
+    {
+      "id": "q_prof_77",
+      "categoryId": "conexion_profunda",
+      "text": "¿En qué área de tu vida emocional te gustaría crecer durante este año?",
+      "isFree": true,
+      "order": 77,
+      "active": true
+    },
+    {
+      "id": "q_prof_78",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué pequeño detalle te indica que alguien realmente se preocupa por ti?",
+      "isFree": true,
+      "order": 78,
+      "active": true
+    },
+    {
+      "id": "q_prof_79",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es lo que más te cuesta aceptar de los cambios inevitables de la vida?",
+      "isFree": true,
+      "order": 79,
+      "active": true
+    },
+    {
+      "id": "q_prof_80",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo te sientes respecto a pedir disculpas y recibir disculpas?",
+      "isFree": true,
+      "order": 80,
+      "active": true
+    },
+    {
+      "id": "q_prof_81",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué experiencia te hizo replantearte tus prioridades por completo?",
+      "isFree": true,
+      "order": 81,
+      "active": true
+    },
+    {
+      "id": "q_prof_82",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuál es la verdad más honesta que has descubierto sobre ti estando en esta relación?",
+      "isFree": true,
+      "order": 82,
+      "active": true
+    },
+    {
+      "id": "q_prof_83",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué necesitas escuchar hoy para sentirte en paz?",
+      "isFree": true,
+      "order": 83,
+      "active": true
+    },
+    {
+      "id": "q_prof_84",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te da esperanza incluso en épocas complicadas?",
+      "isFree": true,
+      "order": 84,
+      "active": true
+    },
+    {
+      "id": "q_prof_85",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué hábito emocional sano quieres proteger a toda costa en nuestra pareja?",
+      "isFree": true,
+      "order": 85,
+      "active": true
+    },
+    {
+      "id": "q_prof_86",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cuándo sentiste por última vez una paz absoluta?",
+      "isFree": true,
+      "order": 86,
+      "active": true
+    },
+    {
+      "id": "q_prof_87",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te genera más orgullo de la forma en que enfrentamos los problemas juntos?",
+      "isFree": true,
+      "order": 87,
+      "active": true
+    },
+    {
+      "id": "q_prof_88",
+      "categoryId": "conexion_profunda",
+      "text": "¿Hay alguna emoción que sientas que te gustaría permitirme ver más seguido?",
+      "isFree": true,
+      "order": 88,
+      "active": true
+    },
+    {
+      "id": "q_prof_89",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué significa para ti amar a alguien con total honestidad?",
+      "isFree": true,
+      "order": 89,
+      "active": true
+    },
+    {
+      "id": "q_prof_90",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué aprendiste de tus momentos de mayor fracaso o decepción?",
+      "isFree": true,
+      "order": 90,
+      "active": true
+    },
+    {
+      "id": "q_prof_91",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo equilibras el cuidar de los demás sin descuidarte a ti mismo/a?",
+      "isFree": true,
+      "order": 91,
+      "active": true
+    },
+    {
+      "id": "q_prof_92",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué promesa silenciosa sientes que nos hemos hecho desde que estamos juntos?",
+      "isFree": true,
+      "order": 92,
+      "active": true
+    },
+    {
+      "id": "q_prof_93",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué pregunta sobre mí te gustaría que te respondiera con total transparencia hoy?",
+      "isFree": true,
+      "order": 93,
+      "active": true
+    },
+    {
+      "id": "q_prof_94",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué es lo más valioso que nuestra relación le ha aportado a tu vida?",
+      "isFree": true,
+      "order": 94,
+      "active": true
+    },
+    {
+      "id": "q_prof_95",
+      "categoryId": "conexion_profunda",
+      "text": "¿Cómo sabes en tu interior que estás en el lugar correcto y con la persona correcta?",
+      "isFree": true,
+      "order": 95,
+      "active": true
+    },
+    {
+      "id": "q_prof_96",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué te gustaría que nunca olvidemos sobre por qué nos elegimos?",
+      "isFree": true,
+      "order": 96,
+      "active": true
+    },
+    {
+      "id": "q_prof_97",
+      "categoryId": "conexion_profunda",
+      "text": "¿De qué manera sientes que ambos hemos madurado desde que comenzamos?",
+      "isFree": true,
+      "order": 97,
+      "active": true
+    },
+    {
+      "id": "q_prof_98",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué herida o preocupación te gustaría soltar hoy sabiendo que cuentas conmigo?",
+      "isFree": true,
+      "order": 98,
+      "active": true
+    },
+    {
+      "id": "q_prof_99",
+      "categoryId": "conexion_profunda",
+      "text": "¿Qué hace que nuestra conexión sea distinta a cualquier otra que hayas tenido?",
+      "isFree": true,
+      "order": 99,
+      "active": true
+    },
+    {
+      "id": "q_prof_100",
+      "categoryId": "conexion_profunda",
+      "text": "Si hoy pudieras agradecerme algo profundamente desde el corazón, ¿qué sería?",
+      "isFree": true,
+      "order": 100,
+      "active": true
+    },
+    {
+      "id": "q_rom_1",
+      "categoryId": "romanticas",
+      "text": "¿Cuál fue el momento exacto en el que te diste cuenta de que te estabas enamorando de mí?",
+      "isFree": true,
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "q_rom_2",
+      "categoryId": "romanticas",
+      "text": "¿Qué recuerdo nuestro te saca una sonrisa cada vez que vuelve a tu mente?",
+      "isFree": true,
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "q_rom_3",
+      "categoryId": "romanticas",
+      "text": "¿Cuál fue tu primera impresión real de mí cuando nos conocimos?",
+      "isFree": true,
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "q_rom_4",
+      "categoryId": "romanticas",
+      "text": "¿Qué detalle pequeño mío fue el primero que te llamó la atención?",
+      "isFree": true,
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "q_rom_5",
+      "categoryId": "romanticas",
+      "text": "¿Cómo describirías nuestra primera cita en tres palabras?",
+      "isFree": true,
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "q_rom_6",
+      "categoryId": "romanticas",
+      "text": "¿Cuál ha sido el beso más inolvidable que nos hemos dado hasta hoy?",
+      "isFree": true,
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "q_rom_7",
+      "categoryId": "romanticas",
+      "text": "¿Hay alguna canción que escuches y te haga pensar inmediatamente en mí? ¿Cuál?",
+      "isFree": true,
+      "order": 7,
+      "active": true
+    },
+    {
+      "id": "q_rom_8",
+      "categoryId": "romanticas",
+      "text": "¿Cuál ha sido el día más feliz que hemos compartido juntos?",
+      "isFree": true,
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "q_rom_9",
+      "categoryId": "romanticas",
+      "text": "¿Qué foto nuestra guardas con más cariño y por qué?",
+      "isFree": true,
+      "order": 9,
+      "active": true
+    },
+    {
+      "id": "q_rom_10",
+      "categoryId": "romanticas",
+      "text": "¿Recuerdas algún momento en el que sentiste nervios por estar conmigo al principio?",
+      "isFree": true,
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "q_rom_11",
+      "categoryId": "romanticas",
+      "text": "¿Qué olor o perfume te recuerda a mí al instante?",
+      "isFree": true,
+      "order": 11,
+      "active": true
+    },
+    {
+      "id": "q_rom_12",
+      "categoryId": "romanticas",
+      "text": "¿Cuál ha sido el viaje o escapada más romántica que hemos hecho?",
+      "isFree": true,
+      "order": 12,
+      "active": true
+    },
+    {
+      "id": "q_rom_13",
+      "categoryId": "romanticas",
+      "text": "¿Qué anécdota de nuestros comienzos te encanta contarle a los demás?",
+      "isFree": true,
+      "order": 13,
+      "active": true
+    },
+    {
+      "id": "q_rom_14",
+      "categoryId": "romanticas",
+      "text": "¿En qué momento sentiste por primera vez que conmigo podías ser completamente tú?",
+      "isFree": true,
+      "order": 14,
+      "active": true
+    },
+    {
+      "id": "q_rom_15",
+      "categoryId": "romanticas",
+      "text": "¿Cuál fue el primer regalo o gesto mío que te emocionó de verdad?",
+      "isFree": true,
+      "order": 15,
+      "active": true
+    },
+    {
+      "id": "q_rom_16",
+      "categoryId": "romanticas",
+      "text": "¿Recuerdas qué llevaba puesto la primera vez que nos vimos o en nuestra primera cita?",
+      "isFree": true,
+      "order": 16,
+      "active": true
+    },
+    {
+      "id": "q_rom_17",
+      "categoryId": "romanticas",
+      "text": "¿Qué conversación nuestra del pasado te gustaría volver a vivir?",
+      "isFree": true,
+      "order": 17,
+      "active": true
+    },
+    {
+      "id": "q_rom_18",
+      "categoryId": "romanticas",
+      "text": "¿Cuándo sentiste que lo nuestro iba a ser algo realmente especial y duradero?",
+      "isFree": true,
+      "order": 18,
+      "active": true
+    },
+    {
+      "id": "q_rom_19",
+      "categoryId": "romanticas",
+      "text": "¿Qué lugar de nuestra ciudad tiene un significado romántico especial para ti por nuestra historia?",
+      "isFree": true,
+      "order": 19,
+      "active": true
+    },
+    {
+      "id": "q_rom_20",
+      "categoryId": "romanticas",
+      "text": "¿Qué momento difícil superamos juntos que te hizo amarme todavía más?",
+      "isFree": true,
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "q_rom_21",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más admiras de mi forma de ser?",
+      "isFree": true,
+      "order": 21,
+      "active": true
+    },
+    {
+      "id": "q_rom_22",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es tu gesto favorito de los que hago sin darme cuenta?",
+      "isFree": true,
+      "order": 22,
+      "active": true
+    },
+    {
+      "id": "q_rom_23",
+      "categoryId": "romanticas",
+      "text": "¿Qué parte de mi personalidad sientes que complementa mejor la tuya?",
+      "isFree": true,
+      "order": 23,
+      "active": true
+    },
+    {
+      "id": "q_rom_24",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más te gusta de cómo te miro cuando estamos juntos?",
+      "isFree": true,
+      "order": 24,
+      "active": true
+    },
+    {
+      "id": "q_rom_25",
+      "categoryId": "romanticas",
+      "text": "¿Cuándo te sientes más amado/a y valorado/a por mí?",
+      "isFree": true,
+      "order": 25,
+      "active": true
+    },
+    {
+      "id": "q_rom_26",
+      "categoryId": "romanticas",
+      "text": "¿Qué cosa sobre mí te sigue sorprendiendo incluso después del tiempo que llevamos juntos?",
+      "isFree": true,
+      "order": 26,
+      "active": true
+    },
+    {
+      "id": "q_rom_27",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más disfrutas de despertar a mi lado?",
+      "isFree": true,
+      "order": 27,
+      "active": true
+    },
+    {
+      "id": "q_rom_28",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es la cualidad mía que te gustaría que nunca cambiara?",
+      "isFree": true,
+      "order": 28,
+      "active": true
+    },
+    {
+      "id": "q_rom_29",
+      "categoryId": "romanticas",
+      "text": "¿En qué momento reciente pensaste \"qué suerte tengo de estar con esta persona\"?",
+      "isFree": true,
+      "order": 29,
+      "active": true
+    },
+    {
+      "id": "q_rom_30",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más te gusta de mi risa o de mi voz?",
+      "isFree": true,
+      "order": 30,
+      "active": true
+    },
+    {
+      "id": "q_rom_31",
+      "categoryId": "romanticas",
+      "text": "¿Cómo sientes que has crecido o cambiado para bien desde que estamos juntos?",
+      "isFree": true,
+      "order": 31,
+      "active": true
+    },
+    {
+      "id": "q_rom_32",
+      "categoryId": "romanticas",
+      "text": "¿Qué palabra o frase mía te calma cuando has tenido un mal día?",
+      "isFree": true,
+      "order": 32,
+      "active": true
+    },
+    {
+      "id": "q_rom_33",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más valoras de la confianza que hemos construido?",
+      "isFree": true,
+      "order": 33,
+      "active": true
+    },
+    {
+      "id": "q_rom_34",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es tu rasgo físico favorito mío y por qué te atrae tanto?",
+      "isFree": true,
+      "order": 34,
+      "active": true
+    },
+    {
+      "id": "q_rom_35",
+      "categoryId": "romanticas",
+      "text": "¿Qué momento cotidiano conmigo sientes que es pura magia?",
+      "isFree": true,
+      "order": 35,
+      "active": true
+    },
+    {
+      "id": "q_rom_36",
+      "categoryId": "romanticas",
+      "text": "¿Cómo me describirías a alguien que nunca me ha conocido?",
+      "isFree": true,
+      "order": 36,
+      "active": true
+    },
+    {
+      "id": "q_rom_37",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más te enamora de cómo trato a las personas que quiero?",
+      "isFree": true,
+      "order": 37,
+      "active": true
+    },
+    {
+      "id": "q_rom_38",
+      "categoryId": "romanticas",
+      "text": "¿Qué te hace sentir más seguro/a cuando estás entre mis brazos?",
+      "isFree": true,
+      "order": 38,
+      "active": true
+    },
+    {
+      "id": "q_rom_39",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es la virtud mía que más te inspira en tu día a día?",
+      "isFree": true,
+      "order": 39,
+      "active": true
+    },
+    {
+      "id": "q_rom_40",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más te gusta de nuestra forma de querernos?",
+      "isFree": true,
+      "order": 40,
+      "active": true
+    },
+    {
+      "id": "q_rom_41",
+      "categoryId": "romanticas",
+      "text": "¿Qué pequeño gesto romántico diario significa el mundo para ti?",
+      "isFree": true,
+      "order": 41,
+      "active": true
+    },
+    {
+      "id": "q_rom_42",
+      "categoryId": "romanticas",
+      "text": "¿Prefieres una carta escrita a mano, una sorpresa inesperada o una cena a solas?",
+      "isFree": true,
+      "order": 42,
+      "active": true
+    },
+    {
+      "id": "q_rom_43",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es la forma más bonita en la que te puedo demostrar mi amor sin decir una palabra?",
+      "isFree": true,
+      "order": 43,
+      "active": true
+    },
+    {
+      "id": "q_rom_44",
+      "categoryId": "romanticas",
+      "text": "¿Qué tipo de abrazo mío es tu favorito?",
+      "isFree": true,
+      "order": 44,
+      "active": true
+    },
+    {
+      "id": "q_rom_45",
+      "categoryId": "romanticas",
+      "text": "¿Qué detalle te gustaría que repitiéramos más seguido en nuestra rutina?",
+      "isFree": true,
+      "order": 45,
+      "active": true
+    },
+    {
+      "id": "q_rom_46",
+      "categoryId": "romanticas",
+      "text": "¿Cómo sería para ti el mensaje perfecto de buenos días o buenas noches?",
+      "isFree": true,
+      "order": 46,
+      "active": true
+    },
+    {
+      "id": "q_rom_47",
+      "categoryId": "romanticas",
+      "text": "¿Qué canción elegirías para bailar lento conmigo en la sala de casa?",
+      "isFree": true,
+      "order": 47,
+      "active": true
+    },
+    {
+      "id": "q_rom_48",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es tu manera favorita de que te consienta cuando estás cansado/a?",
+      "isFree": true,
+      "order": 48,
+      "active": true
+    },
+    {
+      "id": "q_rom_49",
+      "categoryId": "romanticas",
+      "text": "¿Te gusta más recibir cumplidos sobre tu forma de ser, tu mente o tu apariencia?",
+      "isFree": true,
+      "order": 49,
+      "active": true
+    },
+    {
+      "id": "q_rom_50",
+      "categoryId": "romanticas",
+      "text": "¿Qué sorpresa romántica te haría muchísima ilusión vivir alguna vez?",
+      "isFree": true,
+      "order": 50,
+      "active": true
+    },
+    {
+      "id": "q_rom_51",
+      "categoryId": "romanticas",
+      "text": "¿Qué significa para ti tomarnos de la mano en público?",
+      "isFree": true,
+      "order": 51,
+      "active": true
+    },
+    {
+      "id": "q_rom_52",
+      "categoryId": "romanticas",
+      "text": "¿Cuál ha sido el detalle más romántico que he tenido contigo hasta ahora?",
+      "isFree": true,
+      "order": 52,
+      "active": true
+    },
+    {
+      "id": "q_rom_53",
+      "categoryId": "romanticas",
+      "text": "¿Qué ritual de pareja te encantaría que convirtiéramos en tradición nuestra?",
+      "isFree": true,
+      "order": 53,
+      "active": true
+    },
+    {
+      "id": "q_rom_54",
+      "categoryId": "romanticas",
+      "text": "¿Qué plato o cena especial te gustaría que preparáramos juntos con velas y música?",
+      "isFree": true,
+      "order": 54,
+      "active": true
+    },
+    {
+      "id": "q_rom_55",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es tu apodo cariñoso favorito entre los que nos decimos?",
+      "isFree": true,
+      "order": 55,
+      "active": true
+    },
+    {
+      "id": "q_rom_56",
+      "categoryId": "romanticas",
+      "text": "¿Qué te derrite más: una mirada cómplice, una caricia en el rostro o un \"te amo\" inesperado?",
+      "isFree": true,
+      "order": 56,
+      "active": true
+    },
+    {
+      "id": "q_rom_57",
+      "categoryId": "romanticas",
+      "text": "¿Qué gesto romántico de las películas te gustaría recrear conmigo en la vida real?",
+      "isFree": true,
+      "order": 57,
+      "active": true
+    },
+    {
+      "id": "q_rom_58",
+      "categoryId": "romanticas",
+      "text": "¿Cómo te gusta que celebremos nuestros aniversarios o fechas especiales?",
+      "isFree": true,
+      "order": 58,
+      "active": true
+    },
+    {
+      "id": "q_rom_59",
+      "categoryId": "romanticas",
+      "text": "¿Qué pequeño hábito mío te hace sentir cuidado/a todos los días?",
+      "isFree": true,
+      "order": 59,
+      "active": true
+    },
+    {
+      "id": "q_rom_60",
+      "categoryId": "romanticas",
+      "text": "¿Si hoy tuviéramos que dedicarnos una carta de amor, qué frase no podría faltar?",
+      "isFree": true,
+      "order": 60,
+      "active": true
+    },
+    {
+      "id": "q_rom_61",
+      "categoryId": "romanticas",
+      "text": "¿Cómo nos imaginas viviendo juntos dentro de diez años?",
+      "isFree": true,
+      "order": 61,
+      "active": true
+    },
+    {
+      "id": "q_rom_62",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es el destino más romántico del mundo al que sueñas viajar conmigo?",
+      "isFree": true,
+      "order": 62,
+      "active": true
+    },
+    {
+      "id": "q_rom_63",
+      "categoryId": "romanticas",
+      "text": "¿Qué tradición anual te gustaría que empezáramos este año y mantuviéramos siempre?",
+      "isFree": true,
+      "order": 63,
+      "active": true
+    },
+    {
+      "id": "q_rom_64",
+      "categoryId": "romanticas",
+      "text": "¿Cómo imaginas nuestra casa ideal y cuál sería nuestro rincón favorito en ella?",
+      "isFree": true,
+      "order": 64,
+      "active": true
+    },
+    {
+      "id": "q_rom_65",
+      "categoryId": "romanticas",
+      "text": "¿Qué sueño personal te hace más ilusión cumplir sabiendo que estaré apoyándote?",
+      "isFree": true,
+      "order": 65,
+      "active": true
+    },
+    {
+      "id": "q_rom_66",
+      "categoryId": "romanticas",
+      "text": "¿Qué promesa de futuro te gustaría que nos hiciéramos hoy?",
+      "isFree": true,
+      "order": 66,
+      "active": true
+    },
+    {
+      "id": "q_rom_67",
+      "categoryId": "romanticas",
+      "text": "¿Cómo nos imaginas siendo viejitos en un domingo tranquilo?",
+      "isFree": true,
+      "order": 67,
+      "active": true
+    },
+    {
+      "id": "q_rom_68",
+      "categoryId": "romanticas",
+      "text": "¿Qué experiencia inolvidable te gustaría tachar de nuestra lista de deseos en pareja?",
+      "isFree": true,
+      "order": 68,
+      "active": true
+    },
+    {
+      "id": "q_rom_69",
+      "categoryId": "romanticas",
+      "text": "¿Qué cosas de nuestra relación actual te gustaría que siguieran exactamente igual en el futuro?",
+      "isFree": true,
+      "order": 69,
+      "active": true
+    },
+    {
+      "id": "q_rom_70",
+      "categoryId": "romanticas",
+      "text": "¿Si pudiéramos escaparnos a cualquier lugar del planeta mañana mismo, a dónde me llevarías?",
+      "isFree": true,
+      "order": 70,
+      "active": true
+    },
+    {
+      "id": "q_rom_71",
+      "categoryId": "romanticas",
+      "text": "¿Qué proyecto de vida te emociona más construir mano a mano conmigo?",
+      "isFree": true,
+      "order": 71,
+      "active": true
+    },
+    {
+      "id": "q_rom_72",
+      "categoryId": "romanticas",
+      "text": "¿Qué tipo de recuerdos te gustaría que creáramos durante el próximo año?",
+      "isFree": true,
+      "order": 72,
+      "active": true
+    },
+    {
+      "id": "q_rom_73",
+      "categoryId": "romanticas",
+      "text": "¿Cómo imaginas una noche perfecta de verano juntos dentro de varios años?",
+      "isFree": true,
+      "order": 73,
+      "active": true
+    },
+    {
+      "id": "q_rom_74",
+      "categoryId": "romanticas",
+      "text": "¿Qué título le pondrías al libro o a la película de nuestra historia de amor?",
+      "isFree": true,
+      "order": 74,
+      "active": true
+    },
+    {
+      "id": "q_rom_75",
+      "categoryId": "romanticas",
+      "text": "¿Qué aventura romántica que todavía no hemos vivido te gustaría planear pronto?",
+      "isFree": true,
+      "order": 75,
+      "active": true
+    },
+    {
+      "id": "q_rom_76",
+      "categoryId": "romanticas",
+      "text": "¿Qué valor o principio te gustaría que siempre guíe nuestra relación?",
+      "isFree": true,
+      "order": 76,
+      "active": true
+    },
+    {
+      "id": "q_rom_77",
+      "categoryId": "romanticas",
+      "text": "¿Si pudieras congelar un instante de nuestro futuro para verlo hoy, cuál elegirías?",
+      "isFree": true,
+      "order": 77,
+      "active": true
+    },
+    {
+      "id": "q_rom_78",
+      "categoryId": "romanticas",
+      "text": "¿Qué legado de amor te gustaría que dejáramos en las personas que nos rodean?",
+      "isFree": true,
+      "order": 78,
+      "active": true
+    },
+    {
+      "id": "q_rom_79",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es tu mayor deseo para nosotros como pareja?",
+      "isFree": true,
+      "order": 79,
+      "active": true
+    },
+    {
+      "id": "q_rom_80",
+      "categoryId": "romanticas",
+      "text": "¿Qué te da más ilusión de envejecer a mi lado?",
+      "isFree": true,
+      "order": 80,
+      "active": true
+    },
+    {
+      "id": "q_rom_81",
+      "categoryId": "romanticas",
+      "text": "¿Cómo sería para ti la cita romántica absolutamente perfecta de principio a fin?",
+      "isFree": true,
+      "order": 81,
+      "active": true
+    },
+    {
+      "id": "q_rom_82",
+      "categoryId": "romanticas",
+      "text": "¿Qué momento de silencio compartido conmigo disfrutas más?",
+      "isFree": true,
+      "order": 82,
+      "active": true
+    },
+    {
+      "id": "q_rom_83",
+      "categoryId": "romanticas",
+      "text": "¿Cuándo sientes que nuestra conexión emocional está en su punto más fuerte?",
+      "isFree": true,
+      "order": 83,
+      "active": true
+    },
+    {
+      "id": "q_rom_84",
+      "categoryId": "romanticas",
+      "text": "¿Qué secreto, pensamiento o deseo bonito te cuesta decir en voz alta pero te gustaría compartir conmigo?",
+      "isFree": true,
+      "order": 84,
+      "active": true
+    },
+    {
+      "id": "q_rom_85",
+      "categoryId": "romanticas",
+      "text": "¿Cuál es tu hora favorita del día para pasar tiempo a solas conmigo?",
+      "isFree": true,
+      "order": 85,
+      "active": true
+    },
+    {
+      "id": "q_rom_86",
+      "categoryId": "romanticas",
+      "text": "¿Qué plan casero te parece igual de romántico que salir a un restaurante elegante?",
+      "isFree": true,
+      "order": 86,
+      "active": true
+    },
+    {
+      "id": "q_rom_87",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo que más extrañas de mí cuando pasamos varios días separados?",
+      "isFree": true,
+      "order": 87,
+      "active": true
+    },
+    {
+      "id": "q_rom_88",
+      "categoryId": "romanticas",
+      "text": "¿En qué momento del día sueles pensar más en mí cuando no estamos juntos?",
+      "isFree": true,
+      "order": 88,
+      "active": true
+    },
+    {
+      "id": "q_rom_89",
+      "categoryId": "romanticas",
+      "text": "¿Qué película, serie o libro refleja mejor la vibra de nuestra relación?",
+      "isFree": true,
+      "order": 89,
+      "active": true
+    },
+    {
+      "id": "q_rom_90",
+      "categoryId": "romanticas",
+      "text": "¿Qué pregunta romántica siempre has querido hacerme y nunca te habías animado?",
+      "isFree": true,
+      "order": 90,
+      "active": true
+    },
+    {
+      "id": "q_rom_91",
+      "categoryId": "romanticas",
+      "text": "¿Qué parte de mi cuerpo te encanta acariciar cuando estamos abrazados?",
+      "isFree": true,
+      "order": 91,
+      "active": true
+    },
+    {
+      "id": "q_rom_92",
+      "categoryId": "romanticas",
+      "text": "¿Qué hace que una noche conmigo se vuelva verdaderamente inolvidable para ti?",
+      "isFree": true,
+      "order": 92,
+      "active": true
+    },
+    {
+      "id": "q_rom_93",
+      "categoryId": "romanticas",
+      "text": "¿Cómo sabes, sin que yo diga nada, que estoy pensando en ti con amor?",
+      "isFree": true,
+      "order": 93,
+      "active": true
+    },
+    {
+      "id": "q_rom_94",
+      "categoryId": "romanticas",
+      "text": "¿Qué es lo más loco o espontáneo que harías por amor conmigo?",
+      "isFree": true,
+      "order": 94,
+      "active": true
+    },
+    {
+      "id": "q_rom_95",
+      "categoryId": "romanticas",
+      "text": "¿Qué te hace sentir que somos el mejor equipo del mundo?",
+      "isFree": true,
+      "order": 95,
+      "active": true
+    },
+    {
+      "id": "q_rom_96",
+      "categoryId": "romanticas",
+      "text": "¿Si pudieras volver a vivir un solo día de nuestra relación, cuál elegirías y por qué?",
+      "isFree": true,
+      "order": 96,
+      "active": true
+    },
+    {
+      "id": "q_rom_97",
+      "categoryId": "romanticas",
+      "text": "¿Qué significa para ti la palabra \"hogar\" cuando piensas en nosotros?",
+      "isFree": true,
+      "order": 97,
+      "active": true
+    },
+    {
+      "id": "q_rom_98",
+      "categoryId": "romanticas",
+      "text": "¿Qué cosa sencilla que hacemos juntos te hace sentir completamente en paz?",
+      "isFree": true,
+      "order": 98,
+      "active": true
+    },
+    {
+      "id": "q_rom_99",
+      "categoryId": "romanticas",
+      "text": "¿Si hoy fuera nuestro primer encuentro otra vez, qué harías diferente o igual para conquistarme?",
+      "isFree": true,
+      "order": 99,
+      "active": true
+    },
+    {
+      "id": "q_rom_100",
+      "categoryId": "romanticas",
+      "text": "¿Por qué volverías a elegirme una y otra vez?",
+      "isFree": true,
+      "order": 100,
+      "active": true
+    },
+    {
+      "id": "q_fut_1",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál es tu meta personal número uno para los próximos doce meses?",
+      "isFree": false,
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "q_fut_2",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te imaginas un día normal en nuestra vida dentro de cinco años?",
+      "isFree": false,
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "q_fut_3",
+      "categoryId": "futuro_metas",
+      "text": "¿En qué ciudad, país o tipo de entorno sueñas vivir a largo plazo?",
+      "isFree": false,
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "q_fut_4",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué significa para ti tener éxito en la vida?",
+      "isFree": false,
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "q_fut_5",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál es la meta más grande que te gustaría que cumpliéramos juntos como pareja?",
+      "isFree": false,
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "q_fut_6",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas el equilibrio ideal entre trabajo, descanso y tiempo en pareja?",
+      "isFree": false,
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "q_fut_7",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué proyecto personal te emociona empezar pronto y cómo puedo apoyarte?",
+      "isFree": false,
+      "order": 7,
+      "active": true
+    },
+    {
+      "id": "q_fut_8",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo sueñas que sea nuestro hogar ideal (ciudad, campo, playa, casa grande o minimalista)?",
+      "isFree": false,
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "q_fut_9",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué hábito saludable te gustaría que adoptáramos juntos este año?",
+      "isFree": false,
+      "order": 9,
+      "active": true
+    },
+    {
+      "id": "q_fut_10",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué destino internacional está en el primer lugar de nuestra lista de viajes soñados?",
+      "isFree": false,
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "q_fut_11",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que manejáramos nuestras finanzas y ahorros en pareja?",
+      "isFree": false,
+      "order": 11,
+      "active": true
+    },
+    {
+      "id": "q_fut_12",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál es tu postura sobre el matrimonio o celebrar una gran unión simbólica en el futuro?",
+      "isFree": false,
+      "order": 12,
+      "active": true
+    },
+    {
+      "id": "q_fut_13",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo ves el tema de tener hijos, cuántos te imaginarías o prefieres una vida sin hijos?",
+      "isFree": false,
+      "order": 13,
+      "active": true
+    },
+    {
+      "id": "q_fut_14",
+      "categoryId": "futuro_metas",
+      "text": "¿Te gustaría que tuviéramos mascotas en el futuro? ¿Cuáles?",
+      "isFree": false,
+      "order": 14,
+      "active": true
+    },
+    {
+      "id": "q_fut_15",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué habilidad o conocimiento nuevo te gustaría aprender en los próximos años?",
+      "isFree": false,
+      "order": 15,
+      "active": true
+    },
+    {
+      "id": "q_fut_16",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te imaginas tu carrera profesional o independencia laboral dentro de diez años?",
+      "isFree": false,
+      "order": 16,
+      "active": true
+    },
+    {
+      "id": "q_fut_17",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué experiencia de aventura (como vivir en otro país o recorrer una ruta larga) sueñas hacer conmigo?",
+      "isFree": false,
+      "order": 17,
+      "active": true
+    },
+    {
+      "id": "q_fut_18",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué nivel de tranquilidad financiera te haría sentir realmente libre?",
+      "isFree": false,
+      "order": 18,
+      "active": true
+    },
+    {
+      "id": "q_fut_19",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tradiciones familiares te gustaría crear o mantener en nuestro futuro hogar?",
+      "isFree": false,
+      "order": 19,
+      "active": true
+    },
+    {
+      "id": "q_fut_20",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué cosas materiales realmente te importan alcanzar y cuáles no te interesan en absoluto?",
+      "isFree": false,
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "q_fut_21",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría celebrar los grandes logros que vayamos alcanzando juntos?",
+      "isFree": false,
+      "order": 21,
+      "active": true
+    },
+    {
+      "id": "q_fut_22",
+      "categoryId": "futuro_metas",
+      "text": "¿Te ves emprendiendo un negocio propio o un proyecto conjunto conmigo algún día?",
+      "isFree": false,
+      "order": 22,
+      "active": true
+    },
+    {
+      "id": "q_fut_23",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué estilo de vida prefieres a futuro: dinámico y lleno de movimiento o tranquilo y estable?",
+      "isFree": false,
+      "order": 23,
+      "active": true
+    },
+    {
+      "id": "q_fut_24",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuánto tiempo libre a la semana consideras indispensable para proteger nuestra relación?",
+      "isFree": false,
+      "order": 24,
+      "active": true
+    },
+    {
+      "id": "q_fut_25",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué cambio importante te gustaría hacer en tu rutina para acercarte a tus metas?",
+      "isFree": false,
+      "order": 25,
+      "active": true
+    },
+    {
+      "id": "q_fut_26",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que envejeciéramos juntos y qué estilo de vida imaginas en la jubilación?",
+      "isFree": false,
+      "order": 26,
+      "active": true
+    },
+    {
+      "id": "q_fut_27",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tipo de comunidad o círculo de amistades te gustaría cultivar a nuestro alrededor?",
+      "isFree": false,
+      "order": 27,
+      "active": true
+    },
+    {
+      "id": "q_fut_28",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tan importante es para ti vivir cerca de tu familia en el futuro?",
+      "isFree": false,
+      "order": 28,
+      "active": true
+    },
+    {
+      "id": "q_fut_29",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál sería tu gran viaje soñado para celebrar un aniversario importante?",
+      "isFree": false,
+      "order": 29,
+      "active": true
+    },
+    {
+      "id": "q_fut_30",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué miedo tienes respecto al futuro y qué podemos hacer hoy para reducirlo?",
+      "isFree": false,
+      "order": 30,
+      "active": true
+    },
+    {
+      "id": "q_fut_31",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué meta financiera a corto plazo podríamos proponernos cumplir juntos?",
+      "isFree": false,
+      "order": 31,
+      "active": true
+    },
+    {
+      "id": "q_fut_32",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas que nos apoyaríamos si uno de los dos decidiera cambiar de carrera por completo?",
+      "isFree": false,
+      "order": 32,
+      "active": true
+    },
+    {
+      "id": "q_fut_33",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué papel te gustaría que tuviera la creatividad o los hobbies en nuestra vida futura?",
+      "isFree": false,
+      "order": 33,
+      "active": true
+    },
+    {
+      "id": "q_fut_34",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué valores fundamentales te gustaría que definieran nuestro hogar?",
+      "isFree": false,
+      "order": 34,
+      "active": true
+    },
+    {
+      "id": "q_fut_35",
+      "categoryId": "futuro_metas",
+      "text": "¿Preferirías invertir más en experiencias y viajes o en bienes raíces y estabilidad patrimonial?",
+      "isFree": false,
+      "order": 35,
+      "active": true
+    },
+    {
+      "id": "q_fut_36",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué libro, curso o formación te gustaría completar este año?",
+      "isFree": false,
+      "order": 36,
+      "active": true
+    },
+    {
+      "id": "q_fut_37",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te imaginas nuestras festividades (Navidad, Año Nuevo, cumpleaños) dentro de varios años?",
+      "isFree": false,
+      "order": 37,
+      "active": true
+    },
+    {
+      "id": "q_fut_38",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué sueño de tu infancia o adolescencia todavía te gustaría hacer realidad?",
+      "isFree": false,
+      "order": 38,
+      "active": true
+    },
+    {
+      "id": "q_fut_39",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo podemos asegurarnos de seguir creciendo individualmente sin desconectarnos como pareja?",
+      "isFree": false,
+      "order": 39,
+      "active": true
+    },
+    {
+      "id": "q_fut_40",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué lugar del mundo te gustaría conocer al menos una vez antes de cumplir los cincuenta?",
+      "isFree": false,
+      "order": 40,
+      "active": true
+    },
+    {
+      "id": "q_fut_41",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tipo de legado te gustaría dejar a través de tu trabajo o tus acciones?",
+      "isFree": false,
+      "order": 41,
+      "active": true
+    },
+    {
+      "id": "q_fut_42",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que manejáramos las grandes decisiones cuando tengamos opiniones distintas?",
+      "isFree": false,
+      "order": 42,
+      "active": true
+    },
+    {
+      "id": "q_fut_43",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué meta física o de bienestar personal te haría sentir con más energía y orgullo?",
+      "isFree": false,
+      "order": 43,
+      "active": true
+    },
+    {
+      "id": "q_fut_44",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué parte de nuestra vida actual quieres conservar intacta pase lo que pase en el futuro?",
+      "isFree": false,
+      "order": 44,
+      "active": true
+    },
+    {
+      "id": "q_fut_45",
+      "categoryId": "futuro_metas",
+      "text": "¿Te gustaría pasar una temporada viviendo en el extranjero si surgiera la oportunidad?",
+      "isFree": false,
+      "order": 45,
+      "active": true
+    },
+    {
+      "id": "q_fut_46",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas la decoración y el ambiente de nuestra casa soñada?",
+      "isFree": false,
+      "order": 46,
+      "active": true
+    },
+    {
+      "id": "q_fut_47",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué proyecto solidario o causa social te gustaría apoyar algún día?",
+      "isFree": false,
+      "order": 47,
+      "active": true
+    },
+    {
+      "id": "q_fut_48",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué importancia tiene para ti jubilarte joven o prefieres trabajar en algo que ames toda la vida?",
+      "isFree": false,
+      "order": 48,
+      "active": true
+    },
+    {
+      "id": "q_fut_49",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué pequeño paso podríamos dar esta misma semana hacia una de nuestras metas grandes?",
+      "isFree": false,
+      "order": 49,
+      "active": true
+    },
+    {
+      "id": "q_fut_50",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que revisáramos nuestros objetivos como pareja cada año?",
+      "isFree": false,
+      "order": 50,
+      "active": true
+    },
+    {
+      "id": "q_fut_51",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tipo de educación o crianza valoras más si algún día formamos una familia?",
+      "isFree": false,
+      "order": 51,
+      "active": true
+    },
+    {
+      "id": "q_fut_52",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué lugar de la naturaleza te gustaría visitar conmigo para desconectarnos del mundo?",
+      "isFree": false,
+      "order": 52,
+      "active": true
+    },
+    {
+      "id": "q_fut_53",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas nuestro equilibrio entre ahorros para imprevistos y disfrutar el presente?",
+      "isFree": false,
+      "order": 53,
+      "active": true
+    },
+    {
+      "id": "q_fut_54",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué sueño tienes que a veces te parece \"demasiado grande\" pero en el fondo deseas intentar?",
+      "isFree": false,
+      "order": 54,
+      "active": true
+    },
+    {
+      "id": "q_fut_55",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué rol te gustaría que tuviera la tecnología en nuestro futuro hogar?",
+      "isFree": false,
+      "order": 55,
+      "active": true
+    },
+    {
+      "id": "q_fut_56",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo podemos celebrar y proteger nuestras metas individuales mientras construimos las compartidas?",
+      "isFree": false,
+      "order": 56,
+      "active": true
+    },
+    {
+      "id": "q_fut_57",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué actividad deportiva o recreativa te gustaría que practicáramos juntos a largo plazo?",
+      "isFree": false,
+      "order": 57,
+      "active": true
+    },
+    {
+      "id": "q_fut_58",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué te entusiasma más de la etapa de la vida en la que estamos entrando ahora?",
+      "isFree": false,
+      "order": 58,
+      "active": true
+    },
+    {
+      "id": "q_fut_59",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál es el mayor obstáculo que sientes que debes superar para lograr tu próximo objetivo?",
+      "isFree": false,
+      "order": 59,
+      "active": true
+    },
+    {
+      "id": "q_fut_60",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas un fin de semana típico nuestro cuando hayamos cumplido nuestras metas principales?",
+      "isFree": false,
+      "order": 60,
+      "active": true
+    },
+    {
+      "id": "q_fut_61",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué importancia tiene para ti tener una casa propia frente a la libertad de alquilar y moverte?",
+      "isFree": false,
+      "order": 61,
+      "active": true
+    },
+    {
+      "id": "q_fut_62",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué comida o habilidad culinaria te gustaría que domináramos para recibir amigos en casa?",
+      "isFree": false,
+      "order": 62,
+      "active": true
+    },
+    {
+      "id": "q_fut_63",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que manejáramos el cuidado de nuestra salud física y mental a largo plazo?",
+      "isFree": false,
+      "order": 63,
+      "active": true
+    },
+    {
+      "id": "q_fut_64",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué experiencia cultural (festivales, museos, conciertos, gastronomía) quieres vivir conmigo en el futuro?",
+      "isFree": false,
+      "order": 64,
+      "active": true
+    },
+    {
+      "id": "q_fut_65",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué cambio de entorno crees que nos haría muy bien en los próximos años?",
+      "isFree": false,
+      "order": 65,
+      "active": true
+    },
+    {
+      "id": "q_fut_66",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál es una meta en pareja que podríamos cumplir antes de que termine este año?",
+      "isFree": false,
+      "order": 66,
+      "active": true
+    },
+    {
+      "id": "q_fut_67",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que reaccionáramos juntos si un plan importante no sale como esperábamos?",
+      "isFree": false,
+      "order": 67,
+      "active": true
+    },
+    {
+      "id": "q_fut_68",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tipo de recuerdos quieres mirar atrás y celebrar cuando tengamos ochenta años?",
+      "isFree": false,
+      "order": 68,
+      "active": true
+    },
+    {
+      "id": "q_fut_69",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué idiomas te gustaría que aprendiéramos juntos para futuros viajes?",
+      "isFree": false,
+      "order": 69,
+      "active": true
+    },
+    {
+      "id": "q_fut_70",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas nuestro espacio personal dentro de la casa (oficina, rincón de lectura, jardín)?",
+      "isFree": false,
+      "order": 70,
+      "active": true
+    },
+    {
+      "id": "q_fut_71",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué sacrificio temporal estarías dispuesto/a a hacer hoy por una recompensa futura?",
+      "isFree": false,
+      "order": 71,
+      "active": true
+    },
+    {
+      "id": "q_fut_72",
+      "categoryId": "futuro_metas",
+      "text": "¿Y qué cosas jamás estarías dispuesto/a a sacrificar ni por el mayor éxito del mundo?",
+      "isFree": false,
+      "order": 72,
+      "active": true
+    },
+    {
+      "id": "q_fut_73",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que mantuviéramos viva la chispa y la aventura con el paso de las décadas?",
+      "isFree": false,
+      "order": 73,
+      "active": true
+    },
+    {
+      "id": "q_fut_74",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué meta profesional mía te hace más ilusión verme cumplir?",
+      "isFree": false,
+      "order": 74,
+      "active": true
+    },
+    {
+      "id": "q_fut_75",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué meta profesional tuya te hace más ilusión que yo vea hecha realidad?",
+      "isFree": false,
+      "order": 75,
+      "active": true
+    },
+    {
+      "id": "q_fut_76",
+      "categoryId": "futuro_metas",
+      "text": "¿Te gustaría que tuviéramos un fondo exclusivo para escapadas sorpresa o viajes anuales?",
+      "isFree": false,
+      "order": 76,
+      "active": true
+    },
+    {
+      "id": "q_fut_77",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te ves contribuyendo a tu comunidad o a tu familia extendida en el futuro?",
+      "isFree": false,
+      "order": 77,
+      "active": true
+    },
+    {
+      "id": "q_fut_78",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué hábito diario crees que multiplicaría nuestra felicidad en los próximos cinco años?",
+      "isFree": false,
+      "order": 78,
+      "active": true
+    },
+    {
+      "id": "q_fut_79",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tipo de vida cotidiana te da más sensación de libertad?",
+      "isFree": false,
+      "order": 79,
+      "active": true
+    },
+    {
+      "id": "q_fut_80",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué experiencia fuera de nuestra zona de confort deberíamos planear para el próximo año?",
+      "isFree": false,
+      "order": 80,
+      "active": true
+    },
+    {
+      "id": "q_fut_81",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que dividiéramos las responsabilidades del hogar cuando compartamos cada etapa?",
+      "isFree": false,
+      "order": 81,
+      "active": true
+    },
+    {
+      "id": "q_fut_82",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál es la compra o inversión grande más importante que visualizas en los próximos tres años?",
+      "isFree": false,
+      "order": 82,
+      "active": true
+    },
+    {
+      "id": "q_fut_83",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué consejo crees que nuestro \"yo del futuro\" nos daría hoy sobre nuestras metas?",
+      "isFree": false,
+      "order": 83,
+      "active": true
+    },
+    {
+      "id": "q_fut_84",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tipo de vacaciones anuales te gustaría volver costumbre fija entre nosotros?",
+      "isFree": false,
+      "order": 84,
+      "active": true
+    },
+    {
+      "id": "q_fut_85",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas que evolucionarán nuestras prioridades dentro de diez años?",
+      "isFree": false,
+      "order": 85,
+      "active": true
+    },
+    {
+      "id": "q_fut_86",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué proyecto creativo (un libro, un canal, un huerto, una colección) te gustaría iniciar algún día?",
+      "isFree": false,
+      "order": 86,
+      "active": true
+    },
+    {
+      "id": "q_fut_87",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué significa para ti construir una vida \"rica\" más allá del dinero?",
+      "isFree": false,
+      "order": 87,
+      "active": true
+    },
+    {
+      "id": "q_fut_88",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué compromiso concreto podemos hacer hoy para acercarnos a la vida que soñamos?",
+      "isFree": false,
+      "order": 88,
+      "active": true
+    },
+    {
+      "id": "q_fut_89",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo te gustaría que cuidáramos nuestra relación en épocas de mucho trabajo o estrés?",
+      "isFree": false,
+      "order": 89,
+      "active": true
+    },
+    {
+      "id": "q_fut_90",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué país o cultura te despierta más curiosidad explorar juntos a fondo?",
+      "isFree": false,
+      "order": 90,
+      "active": true
+    },
+    {
+      "id": "q_fut_91",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué meta personal que habías pospuesto te gustaría retomar con mi apoyo?",
+      "isFree": false,
+      "order": 91,
+      "active": true
+    },
+    {
+      "id": "q_fut_92",
+      "categoryId": "futuro_metas",
+      "text": "¿Cómo imaginas el momento en que miremos atrás y digamos \"lo logramos\"?",
+      "isFree": false,
+      "order": 92,
+      "active": true
+    },
+    {
+      "id": "q_fut_93",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué es lo primero que pondrías en un tablero de visión (vision board) de pareja?",
+      "isFree": false,
+      "order": 93,
+      "active": true
+    },
+    {
+      "id": "q_fut_94",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué tan importante es para ti la flexibilidad geográfica en el futuro (trabajo remoto, viajes largos)?",
+      "isFree": false,
+      "order": 94,
+      "active": true
+    },
+    {
+      "id": "q_fut_95",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué costumbres de pareja quieres que sigamos practicando incluso cuando seamos mayores?",
+      "isFree": false,
+      "order": 95,
+      "active": true
+    },
+    {
+      "id": "q_fut_96",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué decisión importante tendremos que tomar en los próximos dos años y cómo te sientes al respecto?",
+      "isFree": false,
+      "order": 96,
+      "active": true
+    },
+    {
+      "id": "q_fut_97",
+      "categoryId": "futuro_metas",
+      "text": "¿Cuál es tu mayor ilusión sobre la familia o el hogar que construiremos?",
+      "isFree": false,
+      "order": 97,
+      "active": true
+    },
+    {
+      "id": "q_fut_98",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué palabra elegirías para definir el capítulo de vida que quieres vivir conmigo a partir de ahora?",
+      "isFree": false,
+      "order": 98,
+      "active": true
+    },
+    {
+      "id": "q_fut_99",
+      "categoryId": "futuro_metas",
+      "text": "¿Qué promesa sobre nuestro futuro te llena de más emoción y tranquilidad?",
+      "isFree": false,
+      "order": 99,
+      "active": true
+    },
+    {
+      "id": "q_fut_100",
+      "categoryId": "futuro_metas",
+      "text": "Si todo saliera mejor de lo que imaginas en los próximos cinco años, ¿cómo se vería exactamente nuestra vida?",
+      "isFree": false,
+      "order": 100,
+      "active": true
+    },
+    {
+      "id": "q_pic_1",
+      "categoryId": "picantes",
+      "text": "¿Qué parte de mi cuerpo te enciende al instante apenas la ves o la tocas?",
+      "isFree": false,
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "q_pic_2",
+      "categoryId": "picantes",
+      "text": "¿Cuál ha sido el encuentro íntimo más inolvidable que hemos tenido hasta ahora?",
+      "isFree": false,
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "q_pic_3",
+      "categoryId": "picantes",
+      "text": "¿Qué prenda mía (o falta de ella) te resulta absolutamente irresistible?",
+      "isFree": false,
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "q_pic_4",
+      "categoryId": "picantes",
+      "text": "¿En qué momento del día sueles tener más ganas de estar conmigo?",
+      "isFree": false,
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "q_pic_5",
+      "categoryId": "picantes",
+      "text": "¿Qué gesto o mirada mía te hace saber al segundo que quiero llevarte a la cama?",
+      "isFree": false,
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "q_pic_6",
+      "categoryId": "picantes",
+      "text": "¿Cuál es tu zona erógena más sensible que quizá todavía no he explorado lo suficiente?",
+      "isFree": false,
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "q_pic_7",
+      "categoryId": "picantes",
+      "text": "¿Prefieres empezar despacio con muchas caricias o ir directo a la intensidad?",
+      "isFree": false,
+      "order": 7,
+      "active": true
+    },
+    {
+      "id": "q_pic_8",
+      "categoryId": "picantes",
+      "text": "¿Qué te gusta que te diga al oído cuando estamos en nuestro momento más íntimo?",
+      "isFree": false,
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "q_pic_9",
+      "categoryId": "picantes",
+      "text": "¿Recuerdas la primera vez que pensaste en besarme o en llevarme a la cama?",
+      "isFree": false,
+      "order": 9,
+      "active": true
+    },
+    {
+      "id": "q_pic_10",
+      "categoryId": "picantes",
+      "text": "¿Qué tipo de besos te encienden más: suaves y lentos, apasionados o con mordiditas?",
+      "isFree": false,
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "q_pic_11",
+      "categoryId": "picantes",
+      "text": "¿Qué perfume, aroma o textura mía te despierta más deseo?",
+      "isFree": false,
+      "order": 11,
+      "active": true
+    },
+    {
+      "id": "q_pic_12",
+      "categoryId": "picantes",
+      "text": "¿Hay alguna parte de tu cuerpo que te encante que bese y casi nunca me lo pides?",
+      "isFree": false,
+      "order": 12,
+      "active": true
+    },
+    {
+      "id": "q_pic_13",
+      "categoryId": "picantes",
+      "text": "¿Qué sonido o reacción mía durante la intimidad te vuelve loco/a?",
+      "isFree": false,
+      "order": 13,
+      "active": true
+    },
+    {
+      "id": "q_pic_14",
+      "categoryId": "picantes",
+      "text": "¿Qué situación cotidiana conmigo te ha encendido de repente sin que yo me diera cuenta?",
+      "isFree": false,
+      "order": 14,
+      "active": true
+    },
+    {
+      "id": "q_pic_15",
+      "categoryId": "picantes",
+      "text": "¿Prefieres la luz encendida para vernos todo, luz tenue o total oscuridad?",
+      "isFree": false,
+      "order": 15,
+      "active": true
+    },
+    {
+      "id": "q_pic_16",
+      "categoryId": "picantes",
+      "text": "¿Cuál es el mensaje más atrevido que te gustaría recibir de mí en medio de un día normal?",
+      "isFree": false,
+      "order": 16,
+      "active": true
+    },
+    {
+      "id": "q_pic_17",
+      "categoryId": "picantes",
+      "text": "¿Qué canción pondrías de fondo para una noche intensa entre nosotros?",
+      "isFree": false,
+      "order": 17,
+      "active": true
+    },
+    {
+      "id": "q_pic_18",
+      "categoryId": "picantes",
+      "text": "¿Qué te excita más: tomar el control o dejarte llevar completamente por mí?",
+      "isFree": false,
+      "order": 18,
+      "active": true
+    },
+    {
+      "id": "q_pic_19",
+      "categoryId": "picantes",
+      "text": "¿Cuál es la forma más rápida que tengo de hacerte perder la concentración cuando estamos solos?",
+      "isFree": false,
+      "order": 19,
+      "active": true
+    },
+    {
+      "id": "q_pic_20",
+      "categoryId": "picantes",
+      "text": "¿Qué detalle en la forma en que te toco te derrite al instante?",
+      "isFree": false,
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "q_pic_21",
+      "categoryId": "picantes",
+      "text": "¿Alguna vez te has quedado con ganas de mí en un lugar público? ¿Dónde fue?",
+      "isFree": false,
+      "order": 21,
+      "active": true
+    },
+    {
+      "id": "q_pic_22",
+      "categoryId": "picantes",
+      "text": "¿Qué parte de los preliminares disfrutas tanto que podrías quedarte ahí un buen rato?",
+      "isFree": false,
+      "order": 22,
+      "active": true
+    },
+    {
+      "id": "q_pic_23",
+      "categoryId": "picantes",
+      "text": "¿Te gusta más la espontaneidad total o preparar el ambiente con anticipación y suspenso?",
+      "isFree": false,
+      "order": 23,
+      "active": true
+    },
+    {
+      "id": "q_pic_24",
+      "categoryId": "picantes",
+      "text": "¿Cuál es el cumplido más picante que te encantaría escuchar de mi boca?",
+      "isFree": false,
+      "order": 24,
+      "active": true
+    },
+    {
+      "id": "q_pic_25",
+      "categoryId": "picantes",
+      "text": "¿Qué es lo primero que piensas cuando me ves salir de la ducha?",
+      "isFree": false,
+      "order": 25,
+      "active": true
+    },
+    {
+      "id": "q_pic_26",
+      "categoryId": "picantes",
+      "text": "¿Tienes alguna fantasía conmigo que todavía no te hayas atrevido a contarme?",
+      "isFree": false,
+      "order": 26,
+      "active": true
+    },
+    {
+      "id": "q_pic_27",
+      "categoryId": "picantes",
+      "text": "¿En qué lugar fuera de la cama te gustaría que tuviéramos un encuentro apasionado?",
+      "isFree": false,
+      "order": 27,
+      "active": true
+    },
+    {
+      "id": "q_pic_28",
+      "categoryId": "picantes",
+      "text": "¿Te gustaría probar algún juego de roles conmigo? ¿Qué personajes elegirías?",
+      "isFree": false,
+      "order": 28,
+      "active": true
+    },
+    {
+      "id": "q_pic_29",
+      "categoryId": "picantes",
+      "text": "¿Cuál es el escenario más loco o arriesgado donde fantaseas hacerlo conmigo?",
+      "isFree": false,
+      "order": 29,
+      "active": true
+    },
+    {
+      "id": "q_pic_30",
+      "categoryId": "picantes",
+      "text": "¿Te atraería pasar una noche entera en un hotel solo para desconectarnos y explorar sin límites?",
+      "isFree": false,
+      "order": 30,
+      "active": true
+    },
+    {
+      "id": "q_pic_31",
+      "categoryId": "picantes",
+      "text": "¿Alguna vez has tenido un sueño erótico conmigo que recuerdes con lujo de detalles?",
+      "isFree": false,
+      "order": 31,
+      "active": true
+    },
+    {
+      "id": "q_pic_32",
+      "categoryId": "picantes",
+      "text": "¿Qué fantasía tuya crees que me sorprendería más escuchar?",
+      "isFree": false,
+      "order": 32,
+      "active": true
+    },
+    {
+      "id": "q_pic_33",
+      "categoryId": "picantes",
+      "text": "¿Te gustaría que grabáramos un audio o nos enviáramos fotos sugerentes cuando estamos lejos?",
+      "isFree": false,
+      "order": 33,
+      "active": true
+    },
+    {
+      "id": "q_pic_34",
+      "categoryId": "picantes",
+      "text": "¿Qué te parece la idea de usar una venda en los ojos para potenciar el tacto?",
+      "isFree": false,
+      "order": 34,
+      "active": true
+    },
+    {
+      "id": "q_pic_35",
+      "categoryId": "picantes",
+      "text": "¿Te excitaría jugar a un \"no me puedes tocar todavía\" durante varios minutos para acumular tensión?",
+      "isFree": false,
+      "order": 35,
+      "active": true
+    },
+    {
+      "id": "q_pic_36",
+      "categoryId": "picantes",
+      "text": "¿Hay alguna escena sensual de una película o serie que te gustaría recrear conmigo?",
+      "isFree": false,
+      "order": 36,
+      "active": true
+    },
+    {
+      "id": "q_pic_37",
+      "categoryId": "picantes",
+      "text": "¿Te gustaría probar algún juguete o accesorio nuevo juntos? ¿Cuál te da curiosidad?",
+      "isFree": false,
+      "order": 37,
+      "active": true
+    },
+    {
+      "id": "q_pic_38",
+      "categoryId": "picantes",
+      "text": "¿Cómo te imaginas una noche sin reglas donde tú decides exactamente cada paso?",
+      "isFree": false,
+      "order": 38,
+      "active": true
+    },
+    {
+      "id": "q_pic_39",
+      "categoryId": "picantes",
+      "text": "¿Te llamaría la atención jugar con temperaturas, como hielo, velas de masaje o aceite tibio?",
+      "isFree": false,
+      "order": 39,
+      "active": true
+    },
+    {
+      "id": "q_pic_40",
+      "categoryId": "picantes",
+      "text": "¿Qué disfraz o atuendo especial te gustaría verme puesto en una noche privada?",
+      "isFree": false,
+      "order": 40,
+      "active": true
+    },
+    {
+      "id": "q_pic_41",
+      "categoryId": "picantes",
+      "text": "¿Te gusta la idea de un masaje erótico lento de cuerpo completo antes de empezar?",
+      "isFree": false,
+      "order": 41,
+      "active": true
+    },
+    {
+      "id": "q_pic_42",
+      "categoryId": "picantes",
+      "text": "¿Alguna vez has fantaseado con un encuentro rápido y urgente justo antes de salir a un evento?",
+      "isFree": false,
+      "order": 42,
+      "active": true
+    },
+    {
+      "id": "q_pic_43",
+      "categoryId": "picantes",
+      "text": "¿Qué palabra o frase secreta podríamos inventar para decirnos \"te quiero ahora mismo\" en público?",
+      "isFree": false,
+      "order": 43,
+      "active": true
+    },
+    {
+      "id": "q_pic_44",
+      "categoryId": "picantes",
+      "text": "¿Te gustaría experimentar frente a un espejo para ver cada movimiento?",
+      "isFree": false,
+      "order": 44,
+      "active": true
+    },
+    {
+      "id": "q_pic_45",
+      "categoryId": "picantes",
+      "text": "¿Cuál es una fantasía que antes te daba pena admitir pero conmigo te sentirías cómodo/a probando?",
+      "isFree": false,
+      "order": 45,
+      "active": true
+    },
+    {
+      "id": "q_pic_46",
+      "categoryId": "picantes",
+      "text": "¿Te gustaría que una noche nos turnáramos para cumplir tres deseos íntimos cada uno?",
+      "isFree": false,
+      "order": 46,
+      "active": true
+    },
+    {
+      "id": "q_pic_47",
+      "categoryId": "picantes",
+      "text": "¿Qué te parece la idea de una ducha o baño caliente juntos sin prisa?",
+      "isFree": false,
+      "order": 47,
+      "active": true
+    },
+    {
+      "id": "q_pic_48",
+      "categoryId": "picantes",
+      "text": "¿Si pudieras diseñar nuestra noche más salvaje de principio a fin, cómo empezaría?",
+      "isFree": false,
+      "order": 48,
+      "active": true
+    },
+    {
+      "id": "q_pic_49",
+      "categoryId": "picantes",
+      "text": "¿Te atraería jugar con lencería nueva elegida por el otro sin saber qué es hasta abrirla?",
+      "isFree": false,
+      "order": 49,
+      "active": true
+    },
+    {
+      "id": "q_pic_50",
+      "categoryId": "picantes",
+      "text": "¿Hay algo que siempre hayas tenido curiosidad por probar en pareja y aún no hemos hecho?",
+      "isFree": false,
+      "order": 50,
+      "active": true
+    },
+    {
+      "id": "q_pic_51",
+      "categoryId": "picantes",
+      "text": "¿Cuál es tu postura favorita conmigo y qué es lo que más te gusta de ella?",
+      "isFree": false,
+      "order": 51,
+      "active": true
+    },
+    {
+      "id": "q_pic_52",
+      "categoryId": "picantes",
+      "text": "¿Hay alguna postura que te gustaría intentar conmigo pronto?",
+      "isFree": false,
+      "order": 52,
+      "active": true
+    },
+    {
+      "id": "q_pic_53",
+      "categoryId": "picantes",
+      "text": "¿Prefieres encuentros largos y pausados o momentos cortos, intensos y apasionados?",
+      "isFree": false,
+      "order": 53,
+      "active": true
+    },
+    {
+      "id": "q_pic_54",
+      "categoryId": "picantes",
+      "text": "¿Qué tan importante es para ti la conversación picante (\"dirty talk\") durante la intimidad?",
+      "isFree": false,
+      "order": 54,
+      "active": true
+    },
+    {
+      "id": "q_pic_55",
+      "categoryId": "picantes",
+      "text": "¿Qué nivel de intensidad te gusta más en las caricias: suaves, firmes o un poco rudo?",
+      "isFree": false,
+      "order": 55,
+      "active": true
+    },
+    {
+      "id": "q_pic_56",
+      "categoryId": "picantes",
+      "text": "¿Te gusta que te guíe con las manos o prefieres que te diga con palabras lo que quiero?",
+      "isFree": false,
+      "order": 56,
+      "active": true
+    },
+    {
+      "id": "q_pic_57",
+      "categoryId": "picantes",
+      "text": "¿Qué te gusta hacer inmediatamente después de terminar: abrazarnos, hablar, reír o ir por una segunda ronda?",
+      "isFree": false,
+      "order": 57,
+      "active": true
+    },
+    {
+      "id": "q_pic_58",
+      "categoryId": "picantes",
+      "text": "¿Qué movimiento mío te lleva más rápido al límite?",
+      "isFree": false,
+      "order": 58,
+      "active": true
+    },
+    {
+      "id": "q_pic_59",
+      "categoryId": "picantes",
+      "text": "¿Prefieres hacerlo al despertar por la mañana, en una tarde libre o tarde en la noche?",
+      "isFree": false,
+      "order": 59,
+      "active": true
+    },
+    {
+      "id": "q_pic_60",
+      "categoryId": "picantes",
+      "text": "¿Te gusta que nos tomemos nuestro tiempo explorando todo el cuerpo antes de ir al punto principal?",
+      "isFree": false,
+      "order": 60,
+      "active": true
+    },
+    {
+      "id": "q_pic_61",
+      "categoryId": "picantes",
+      "text": "¿Hay algo que hago en la intimidad que te encanta y quieres que haga mucho más seguido?",
+      "isFree": false,
+      "order": 61,
+      "active": true
+    },
+    {
+      "id": "q_pic_62",
+      "categoryId": "picantes",
+      "text": "¿Hay algo pequeño que podríamos ajustar para que disfrutes todavía más?",
+      "isFree": false,
+      "order": 62,
+      "active": true
+    },
+    {
+      "id": "q_pic_63",
+      "categoryId": "picantes",
+      "text": "¿Cómo te gusta que te besen el cuello, los hombros o la espalda baja?",
+      "isFree": false,
+      "order": 63,
+      "active": true
+    },
+    {
+      "id": "q_pic_64",
+      "categoryId": "picantes",
+      "text": "¿Qué importancia tiene para ti el contacto visual cuando estamos en pleno momento?",
+      "isFree": false,
+      "order": 64,
+      "active": true
+    },
+    {
+      "id": "q_pic_65",
+      "categoryId": "picantes",
+      "text": "¿Prefieres que te sorprenda iniciando yo cuando menos lo esperas o construir el deseo durante todo el día?",
+      "isFree": false,
+      "order": 65,
+      "active": true
+    },
+    {
+      "id": "q_pic_66",
+      "categoryId": "picantes",
+      "text": "¿Qué es lo que más te hace sentir deseado/a por mí en la cama?",
+      "isFree": false,
+      "order": 66,
+      "active": true
+    },
+    {
+      "id": "q_pic_67",
+      "categoryId": "picantes",
+      "text": "¿Te gusta que te agarre fuerte del cabello, la cintura o las manos?",
+      "isFree": false,
+      "order": 67,
+      "active": true
+    },
+    {
+      "id": "q_pic_68",
+      "categoryId": "picantes",
+      "text": "¿Qué ritmo prefieres normalmente: lento y profundo, rápido e intenso, o ir cambiando?",
+      "isFree": false,
+      "order": 68,
+      "active": true
+    },
+    {
+      "id": "q_pic_69",
+      "categoryId": "picantes",
+      "text": "¿Qué tipo de caricia te pone la piel de gallina al instante?",
+      "isFree": false,
+      "order": 69,
+      "active": true
+    },
+    {
+      "id": "q_pic_70",
+      "categoryId": "picantes",
+      "text": "¿Te gusta que usemos música, silencio total o solo escucharnos el uno al otro?",
+      "isFree": false,
+      "order": 70,
+      "active": true
+    },
+    {
+      "id": "q_pic_71",
+      "categoryId": "picantes",
+      "text": "¿Qué es algo que te da muchísimo placer y que aprendiste sobre ti estando conmigo?",
+      "isFree": false,
+      "order": 71,
+      "active": true
+    },
+    {
+      "id": "q_pic_72",
+      "categoryId": "picantes",
+      "text": "¿Prefieres una sesión de besos interminables antes de quitarnos la ropa o quitárnosla cuanto antes?",
+      "isFree": false,
+      "order": 72,
+      "active": true
+    },
+    {
+      "id": "q_pic_73",
+      "categoryId": "picantes",
+      "text": "¿Cómo te gusta que empiece un juego previo que te deje sin aliento?",
+      "isFree": false,
+      "order": 73,
+      "active": true
+    },
+    {
+      "id": "q_pic_74",
+      "categoryId": "picantes",
+      "text": "¿Cuál es la mejor forma de provocarte sin tocarte demasiado?",
+      "isFree": false,
+      "order": 74,
+      "active": true
+    },
+    {
+      "id": "q_pic_75",
+      "categoryId": "picantes",
+      "text": "¿Qué es lo que más te gusta de nuestra química física?",
+      "isFree": false,
+      "order": 75,
+      "active": true
+    },
+    {
+      "id": "q_pic_76",
+      "categoryId": "picantes",
+      "text": "Si tuviéramos solo diez minutos a solas ahora mismo, ¿qué me harías?",
+      "isFree": false,
+      "order": 76,
+      "active": true
+    },
+    {
+      "id": "q_pic_77",
+      "categoryId": "picantes",
+      "text": "¿Qué me susurrarías en este instante si quisieras convencerme de dejar todo e irnos al cuarto?",
+      "isFree": false,
+      "order": 77,
+      "active": true
+    },
+    {
+      "id": "q_pic_78",
+      "categoryId": "picantes",
+      "text": "Si tuvieras que elegir entre una noche entera de besos y caricias sin llegar al final o un encuentro explosivo de cinco minutos, ¿cuál eliges?",
+      "isFree": false,
+      "order": 78,
+      "active": true
+    },
+    {
+      "id": "q_pic_79",
+      "categoryId": "picantes",
+      "text": "¿Qué reto picante me pondrías para cumplir antes de que termine esta noche?",
+      "isFree": false,
+      "order": 79,
+      "active": true
+    },
+    {
+      "id": "q_pic_80",
+      "categoryId": "picantes",
+      "text": "Si te doy permiso de darme una orden ahora mismo, ¿qué me pedirías?",
+      "isFree": false,
+      "order": 80,
+      "active": true
+    },
+    {
+      "id": "q_pic_81",
+      "categoryId": "picantes",
+      "text": "¿Cuál ha sido el lugar más inesperado donde hemos tenido un momento subido de tono?",
+      "isFree": false,
+      "order": 81,
+      "active": true
+    },
+    {
+      "id": "q_pic_82",
+      "categoryId": "picantes",
+      "text": "Si estuviéramos en una fiesta llena de gente, ¿cómo me provocarías sin que nadie se diera cuenta?",
+      "isFree": false,
+      "order": 82,
+      "active": true
+    },
+    {
+      "id": "q_pic_83",
+      "categoryId": "picantes",
+      "text": "¿Qué parte de mí te gustaría besar durante dos minutos seguidos sin parar?",
+      "isFree": false,
+      "order": 83,
+      "active": true
+    },
+    {
+      "id": "q_pic_84",
+      "categoryId": "picantes",
+      "text": "Si jugáramos a \"verdad o reto\" versión +18 hoy, ¿elegirías más verdades o más retos?",
+      "isFree": false,
+      "order": 84,
+      "active": true
+    },
+    {
+      "id": "q_pic_85",
+      "categoryId": "picantes",
+      "text": "¿Qué prenda de las que llevo puestas ahora mismo te gustaría quitarme primero?",
+      "isFree": false,
+      "order": 85,
+      "active": true
+    },
+    {
+      "id": "q_pic_86",
+      "categoryId": "picantes",
+      "text": "¿Cuál es la confesión más atrevida que me puedes hacer mirándome a los ojos?",
+      "isFree": false,
+      "order": 86,
+      "active": true
+    },
+    {
+      "id": "q_pic_87",
+      "categoryId": "picantes",
+      "text": "Si mañana despertáramos con todo el día libre sin salir de la cama, ¿cuál sería tu itinerario?",
+      "isFree": false,
+      "order": 87,
+      "active": true
+    },
+    {
+      "id": "q_pic_88",
+      "categoryId": "picantes",
+      "text": "¿Qué es lo más travieso que has pensado hacerme mientras estábamos cenando o viendo una película?",
+      "isFree": false,
+      "order": 88,
+      "active": true
+    },
+    {
+      "id": "q_pic_89",
+      "categoryId": "picantes",
+      "text": "Si tuvieras que puntuar nuestra química en la cama y decir qué le agregarías para pasar del 10 al 11, ¿qué dirías?",
+      "isFree": false,
+      "order": 89,
+      "active": true
+    },
+    {
+      "id": "q_pic_90",
+      "categoryId": "picantes",
+      "text": "¿Qué te provoca más tensión: un beso robado en un ascensor o un mensaje explícito desde la otra habitación?",
+      "isFree": false,
+      "order": 90,
+      "active": true
+    },
+    {
+      "id": "q_pic_91",
+      "categoryId": "picantes",
+      "text": "Si pudieras revivir una sola noche apasionada nuestra exactamente igual, ¿cuál elegirías?",
+      "isFree": false,
+      "order": 91,
+      "active": true
+    },
+    {
+      "id": "q_pic_92",
+      "categoryId": "picantes",
+      "text": "¿Qué te gustaría que te haga esta misma noche cuando terminemos estas preguntas?",
+      "isFree": false,
+      "order": 92,
+      "active": true
+    },
+    {
+      "id": "q_pic_93",
+      "categoryId": "picantes",
+      "text": "Si hoy jugáramos a que uno de los dos tiene el control absoluto por una hora, ¿quién prefieres que mande primero?",
+      "isFree": false,
+      "order": 93,
+      "active": true
+    },
+    {
+      "id": "q_pic_94",
+      "categoryId": "picantes",
+      "text": "¿Qué detalle sensual mío te cuesta resistir incluso cuando estás cansado/a?",
+      "isFree": false,
+      "order": 94,
+      "active": true
+    },
+    {
+      "id": "q_pic_95",
+      "categoryId": "picantes",
+      "text": "Si me escribieras una \"lista de deseos picantes\" para cumplir este mes, ¿cuál sería el número uno?",
+      "isFree": false,
+      "order": 95,
+      "active": true
+    },
+    {
+      "id": "q_pic_96",
+      "categoryId": "picantes",
+      "text": "¿Qué es lo más atrevido que te gustaría intentar en nuestras próximas vacaciones juntos?",
+      "isFree": false,
+      "order": 96,
+      "active": true
+    },
+    {
+      "id": "q_pic_97",
+      "categoryId": "picantes",
+      "text": "Si tuvieras que describir cómo te hago sentir en la intimidad usando solo tres palabras, ¿cuáles serían?",
+      "isFree": false,
+      "order": 97,
+      "active": true
+    },
+    {
+      "id": "q_pic_98",
+      "categoryId": "picantes",
+      "text": "¿Qué travesura en pareja nos queda pendiente por tachar de nuestra lista?",
+      "isFree": false,
+      "order": 98,
+      "active": true
+    },
+    {
+      "id": "q_pic_99",
+      "categoryId": "picantes",
+      "text": "¿Qué señal secreta te gustaría que use contigo cuando quiera decirte que hoy no te vas a escapar?",
+      "isFree": false,
+      "order": 99,
+      "active": true
+    },
+    {
+      "id": "q_pic_100",
+      "categoryId": "picantes",
+      "text": "Después de responder estas preguntas, ¿qué tienes más ganas de hacer conmigo ahora mismo?",
+      "isFree": false,
+      "order": 100,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isPremiumUser() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isPremium == true;
+    }
+
+    // Configuración global (ej. freeQuestionsLimit) - solo lectura desde clientes
+    match /config/{docId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Categorías visibles - solo lectura desde clientes
+    match /categories/{categoryId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Preguntas:
+    // - Gratuitas (isFree == true): legibles por cualquier usuario autenticado (incluso anónimo)
+    // - Premium (isFree == false): solo legibles si el usuario tiene isPremium == true
+    match /questions/{questionId} {
+      allow read: if isSignedIn()
+        && (resource.data.isFree == true || isPremiumUser());
+      allow write: if false;
+    }
+
+    // Perfil de usuario: solo el propio usuario puede leer y actualizar su progreso,
+    // pero NUNCA puede auto-asignarse isPremium == true desde el cliente.
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && (!('isPremium' in request.resource.data) || request.resource.data.isPremium == false);
+      allow update: if isOwner(userId)
+        && request.resource.data.get('isPremium', false) == resource.data.get('isPremium', false);
+      allow delete: if false;
+    }
+  }
+}

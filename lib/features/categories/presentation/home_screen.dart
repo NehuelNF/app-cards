@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/services/subscription_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_buttons.dart';
@@ -26,14 +27,15 @@ class HomeScreen extends ConsumerWidget {
   ) async {
     final quota = ref.read(freeQuotaProvider);
     if (category.isPremium && !quota.isPremium) {
-      context.push(
+      final unlocked = await context.push<bool>(
         '${AppRoutes.paywall}?reason=category&title=${Uri.encodeComponent(category.title)}',
       );
-      return;
-    }
-    if (quota.isExhausted) {
-      context.push('${AppRoutes.paywall}?reason=limit');
-      return;
+      if (unlocked != true || !context.mounted) return;
+    } else if (quota.isExhausted) {
+      final unlocked = await context.push<bool>(
+        '${AppRoutes.paywall}?reason=limit',
+      );
+      if (unlocked != true || !context.mounted) return;
     }
 
     if (category.isAdult && !ref.read(settingsProvider).adultConfirmed) {
@@ -66,6 +68,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final categories = ref.watch(categoriesProvider);
+    ref.watch(subscriptionProvider);
     final quota = ref.watch(freeQuotaProvider);
     final available = categories
         .where((c) => !c.isPremium || quota.isPremium)

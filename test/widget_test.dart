@@ -219,4 +219,48 @@ void main() {
       expect(tester.widget<QuestionSwipeCard>(card).question.id, 'q_romp_2');
     },
   );
+
+  testWidgets(
+    'Fase 4: Desbloquear Premium desde categoría +18 recupera flujo y abre el mazo',
+    (tester) async {
+      await start(tester, const Size(412, 915));
+
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -350));
+      await tester.pumpAndSettle();
+
+      // Tocar categoría bloqueada Picantes +18 -> abre Paywall contextual
+      await tester.tap(find.text('Picantes +18'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Desbloqueen Picantes +18 y sigan descubriéndose'),
+        findsOneWidget,
+      );
+
+      // Comprar en modo pruebas (Sandbox)
+      await tester.ensureVisible(find.text('Desbloquear Premium'));
+      await tester.tap(find.text('Desbloquear Premium'));
+      await pumpFrames(tester, totalMs: 600);
+
+      // Al volver desbloqueado, pide confirmación +18 automáticamente
+      expect(find.text('Solo para mayores de 18'), findsOneWidget);
+      await tester.tap(find.text('Sí, continuar'));
+      await pumpFrames(tester, totalMs: 500);
+
+      // Entra directo al mazo Picantes +18
+      expect(find.text('Pregunta 1 de 4'), findsOneWidget);
+      expect(find.byType(CardSwiper), findsOneWidget);
+
+      // Volver, ir a Ajustes y comprobar estado Plan Premium + volver a gratuito
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ajustes'));
+      await tester.pumpAndSettle();
+      expect(find.text('Plan Premium'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Volver a plan gratuito (pruebas)'));
+      await tester.tap(find.text('Volver a plan gratuito (pruebas)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Plan gratuito'), findsOneWidget);
+    },
+  );
 }
