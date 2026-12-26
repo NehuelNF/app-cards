@@ -1,7 +1,7 @@
 # Contexto General del Proyecto
 
-> **Estado:** Fase 4 completada (500 preguntas en Firestore + RevenueCat listo sin login obligatorio + Sandbox en Chrome) — Listo para Fase 5 (Branding Final, Analytics/Crashlytics y QA en Android)  
-> **Nombre del proyecto:** *Provisional:* **Entre Dos** (`entre dos.` — *Una pregunta. Mil conversaciones.*)  
+> **Estado:** Fase 5 completada (Branding final `Entre Dos` / `com.entredos.app`, cupo `15`, 500 preguntas en Firestore, ícono minimalista, splash nativo, Analytics y Crashlytics) — Listo para Fase 6 (Publicación en Google Play Store)  
+> **Nombre del proyecto:** **Entre Dos** (`entre dos.` — `com.entredos.app` — *Una pregunta. Mil conversaciones.*)  
 > **Plataforma inicial:** Android (MVP enfocado exclusivamente en Android)  
 > **Stack principal:** Flutter + Firebase + RevenueCat
 
@@ -23,7 +23,7 @@ El objetivo es ofrecer una experiencia **sin fricción**, visualmente divertida,
 | **Origen del contenido** | 100% precargado y curado por el equipo en Firebase. Los usuarios **no** crean preguntas propias. |
 | **Acceso inicial** | **Sin registro obligatorio** al abrir la app (fricción cero mediante sesión anónima en segundo plano). |
 | **Inicio de sesión** | **Sin login obligatorio:** sesión anónima automática de Firebase y suscripción gestionada directamente por Google Play / RevenueCat (cero fricción). |
-| **Modelo gratuito** | Permite probar la app hasta un **límite configurable de preguntas gratuitas** (valor tentativo inicial: `17`, editable desde backend sin actualizar la app). Al llegar al límite o tocar una categoría bloqueada, muestra el Paywall. |
+| **Modelo gratuito** | Permite probar la app hasta **15 preguntas gratuitas globales** (valor definitivo publicado en Firestore `config/app`, editable en vivo sin actualizar la app). Al llegar al límite o tocar una categoría bloqueada, muestra el Paywall. |
 | **Monetización** | **Suscripciones** para desbloquear todas las categorías y el catálogo completo de preguntas. |
 | **Plataforma MVP** | Lanzamiento enfocado en **Android**; durante el desarrollo se habilita **Web (Chrome)** para previsualizar en el navegador sin usar emuladores. |
 | **Estilo visual** | **Romanticismo contemporáneo, cálido, íntimo y nocturno** (juego de cartas físico elegante, según especificación *Entre Dos*). |
@@ -177,10 +177,11 @@ Permite ajustar reglas de negocio sin publicar una nueva versión en Google Play
 
 ---
 
-## 9. Decisiones Pendientes (A definir más adelante)
+## 9. Decisiones Pendientes (Para Fase 6 — Publicación)
 
-- [ ] **Nombre definitivo de la app**, logotipo y `applicationId` de Android (ej. `com.tuempresa.nombreapp`).
-- [ ] **Regla final del límite gratuito:** definir el número definitivo (actualmente `17` como referencia) y confirmar si será un cupo global o por categoría.
-- [ ] **Planes y precios de suscripción:** mensual, anual, posible periodo de prueba gratuita.
-- [ ] **Catálogo de contenido:** redacción y curaduría final de las preguntas por categoría.
-- [ ] **Assets visuales finales:** paquete definitivo de ilustraciones/Lotties y efectos de sonido.
+- [x] **Nombre definitivo de la app**, logotipo minimalista y `applicationId` de Android (`Entre Dos` / `com.entredos.app`).
+- [x] **Regla final del límite gratuito:** `15` preguntas gratis globales (configurable remotamente en `config/app`).
+- [x] **Catálogo de contenido:** 500 preguntas cargadas en Firestore (100 por categoría + 500 en Modo mixto).
+- [ ] **Planes y precios de suscripción:** definir precios reales de Plan anual y Plan mensual en Google Play Console + conectar API Key de RevenueCat.
+- [ ] **Política de privacidad y Términos públicos:** publicar URL pública requerida por Google Play Console.
+- [ ] **Instalación de Android SDK + firma release (`.aab`):** generar y probar la build final en Android físico y subir a Google Play Console.

@@ -9,7 +9,7 @@ class AppConfig {
   static const String appVersion = '1.0.0';
 
   /// Límite configurable de preguntas gratuitas (se lee desde Firestore `config/app`).
-  static const int defaultFreeQuestionsLimit = 17;
+  static const int defaultFreeQuestionsLimit = 15;
 
   /// Identificador del entitlement en RevenueCat para desbloquear todo el catálogo.
   static const String premiumEntitlementId = 'premium';

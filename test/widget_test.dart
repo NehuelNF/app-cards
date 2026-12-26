@@ -58,7 +58,7 @@ void main() {
       await pumpFrames(tester, totalMs: 500);
 
       // 4.2 Home
-      expect(find.text('17 preguntas gratis'), findsOneWidget);
+      expect(find.text('15 preguntas gratis'), findsOneWidget);
       expect(find.text('Mazo al azar'), findsOneWidget);
       expect(find.text('Elijan un mazo'), findsOneWidget);
       expect(find.text('Rompehielos'), findsOneWidget);
@@ -168,7 +168,7 @@ void main() {
       expect(find.byType(CardSwiper), findsOneWidget);
       await tester.tap(find.byTooltip('Volver'));
       await tester.pumpAndSettle();
-      expect(find.text('16 preguntas gratis'), findsOneWidget);
+      expect(find.text('14 preguntas gratis'), findsOneWidget);
       await tester.tap(find.byTooltip('Favoritas'));
       await tester.pumpAndSettle();
       expect(find.text('Explorar mazos'), findsOneWidget);

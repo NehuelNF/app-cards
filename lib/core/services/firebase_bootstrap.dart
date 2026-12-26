@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,8 +11,8 @@ import '../../firebase_options.dart';
 /// En tests de widgets permanece en `false` para correr 100% offline.
 final firebaseReadyProvider = Provider<bool>((ref) => false);
 
-/// Inicializa Firebase, habilita persistencia offline en Cloud Firestore
-/// e inicia sesión anónima en segundo plano (sin fricción para el usuario).
+/// Inicializa Firebase, configura Crashlytics (en Android producción),
+/// habilita persistencia offline en Cloud Firestore e inicia sesión anónima.
 class FirebaseBootstrap {
   const FirebaseBootstrap._();
 
@@ -21,6 +22,19 @@ class FirebaseBootstrap {
         await Firebase.initializeApp(
           options: DefaultFirebaseOptions.currentPlatform,
         );
+      }
+
+      // Crashlytics activo en dispositivos móviles (solo en modo release).
+      if (!kIsWeb) {
+        await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+          !kDebugMode,
+        );
+        FlutterError.onError =
+            FirebaseCrashlytics.instance.recordFlutterFatalError;
+        PlatformDispatcher.instance.onError = (error, stack) {
+          FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+          return true;
+        };
       }
 
       // Persistencia offline para que la app funcione sin señal en citas.
@@ -37,7 +51,10 @@ class FirebaseBootstrap {
 
       final uid = auth.currentUser?.uid;
       if (uid != null) {
-        await _ensureUserDocument(uid, isAnonymous: auth.currentUser!.isAnonymous);
+        await _ensureUserDocument(
+          uid,
+          isAnonymous: auth.currentUser!.isAnonymous,
+        );
       }
 
       return true;

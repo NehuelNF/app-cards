@@ -1,6 +1,6 @@
 {
   "config": {
-    "freeQuestionsLimit": 17,
+    "freeQuestionsLimit": 15,
     "freeLimitMode": "global",
     "minSupportedVersion": "1.0.0"
   },

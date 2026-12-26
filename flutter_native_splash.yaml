@@ -1,0 +1,10 @@
+flutter_native_splash:
+  color: "#101022"
+  image: "assets/images/splash_logo.png"
+  android: true
+  ios: false
+  web: true
+  android_12:
+    color: "#101022"
+    image: "assets/images/splash_logo.png"
+    icon_background_color: "#101022"

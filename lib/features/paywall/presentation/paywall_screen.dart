@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/services/analytics_service.dart';
 import '../../../core/services/subscription_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
@@ -22,6 +23,18 @@ class PaywallScreen extends ConsumerStatefulWidget {
 
 class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   bool _annual = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(analyticsServiceProvider).logPaywallOpened(
+            reason: widget.reason,
+            categoryTitle: widget.categoryTitle,
+          );
+    });
+  }
 
   String get _headline {
     if (widget.reason == 'limit') return 'Ya usaron sus preguntas gratis';
@@ -47,6 +60,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final result = await ref.read(subscriptionProvider.notifier).purchase(plan);
     if (!mounted) return;
 
+    ref.read(analyticsServiceProvider).logPurchaseOutcome(
+          plan: plan.name,
+          outcome: result.outcome.name,
+        );
     _info(result.message);
     if (result.isSuccess) {
       _close(unlocked: true);

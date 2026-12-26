@@ -19,7 +19,7 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | **Fase 2** | Experiencia Core: Mazo Deslizable y Animaciones | ✅ Completada | 100% | Swipe fluido, animaciones, favoritas y háptica funcionando |
 | **Fase 3** | Integración con Firebase (Firestore + Offline + Auth Anónima) | ✅ Completada | 100% | Datos reales desde nube, modo offline y carga masiva de preguntas |
 | **Fase 4** | Límite Gratuito, Paywall y Suscripciones (Sin Login) | ✅ Completada | 100% | Paywall, recuperación de flujo, RevenueCat listo para Android y Sandbox en Chrome |
-| **Fase 5** | Branding Final, Contenido Completo y QA | ⏳ Pendiente | 0% | Nombre/ícono final, catálogo completo y pruebas en dispositivos |
+| **Fase 5** | Branding Final, Contenido Completo y QA | ✅ Completada | 100% | Nombre/ícono final (`Entre Dos`), 500 preguntas, Analytics/Crashlytics y QA web/tests |
 | **Fase 6** | Publicación en Google Play Store | ⏳ Pendiente | 0% | Release `.aab` firmado, pruebas cerradas y salida a producción |
 
 ---
@@ -112,12 +112,12 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 **Objetivo:** Cerrar identidad definitiva de la marca, cargar el contenido real y asegurar calidad en distintos dispositivos Android.
 
 **Tareas:**
-- [ ] Definir **nombre definitivo** de la app, `applicationId` final y ajustar configuración en Android/Firebase.
-- [ ] Diseñar e integrar ícono adaptativo de Android (`flutter_launcher_icons`) y splash nativo (`flutter_native_splash`).
-- [ ] Definir el valor final del límite gratuito (`freeQuestionsLimit`) y modalidad (global vs. por categoría).
-- [ ] Redactar, revisar y cargar el catálogo completo de preguntas y categorías definitivas en Firestore.
-- [ ] Activar **Firebase Analytics** (eventos clave: categoría elegida, pregunta vista, paywall abierto, suscripción iniciada) y **Firebase Crashlytics**.
-- [ ] Ejecutar batería de pruebas QA en dispositivos Android reales: pantallas pequeñas/grandes, modo offline, reconexión, vinculación de cuenta y manejo de errores.
+- [x] Definir **nombre definitivo** (`Entre Dos`), `applicationId` final (`com.entredos.app`) y actualizar Android + Firebase (`flutterfire configure`).
+- [x] Diseñar e integrar ícono adaptativo minimalista de Android/Web (`flutter_launcher_icons`) y splash nativo (`flutter_native_splash` para Android 12+ y Web).
+- [x] Definir el valor final del límite gratuito (`freeQuestionsLimit: 15`, modalidad global) en app y Firestore `config/app`.
+- [x] Redactar, revisar y cargar el catálogo completo de **500 preguntas** (100 por categoría + 500 en Modo mixto) en Firestore.
+- [x] Activar **Firebase Analytics** (`AnalyticsService`: `category_opened`, `question_viewed`, `favorite_toggled`, `deck_completed`, `paywall_opened`, `subscription_attempt`) y **Firebase Crashlytics** (producción Android).
+- [x] Ejecutar batería de pruebas QA automatizadas (`flutter analyze`, 6/6 tests cubriendo `320×568`, `1280×720`, texto `1.6x`, modos mesa/lectura tranquila, desbloqueo `+18` y `flutter build web`). *(Validación final en celular Android físico se hará al instalar Android SDK en Fase 6).*
 
 **Qué se espera al terminar:**
 - Versión *Release Candidate* pulida, estable y con contenido real lista para tienda.
@@ -151,4 +151,5 @@ Documento vivo para planificar, ejecutar y monitorear el avance de la aplicació
 | 2026-12-24 | Rediseño UI/UX | Rediseño integral aplicado según especificación **Entre Dos**: paleta nocturna (`#241D2B`, `#623447`, `#F3B9C2`, `#FFF7F2`, `#E9C783`), tipografías `Fraunces` + `Plus Jakarta Sans` + `Nunito Sans`, logotipo entrelazado, 7 pantallas renovadas, *Modo lectura tranquila*, *Modo mesa*, *Deshacer* al quitar favoritas, confirmación `+18` y conteos reales. |
 | 2026-12-24 | Fase 3 | Proyecto Firebase `entre-dos-d84ce` vinculado (`android,web`), instalados `firebase_core`, `cloud_firestore` y `firebase_auth`, implementado `FirebaseBootstrap` (Auth anónima + persistencia offline), `FirestoreCatalogRepository`, `UserProgressRepository`, `firestore.rules`, `firestore.indexes.json` y script de carga masiva (`tools/seed_firestore.mjs` + `tools/catalog_seed.json`). Analyze, 5/5 tests y build web verificados. **Fase 3 completada.** |
 | 2026-12-26 | Fase 4 | Integrado `purchases_flutter` v12 (`SubscriptionNotifier` listo para RevenueCat/Google Play sin login obligatorio + modo Sandbox en debug/Chrome), Paywall con recuperación automática del mazo bloqueado, Restaurar compras en Paywall y Ajustes, barra de progreso continua en mazos de 100/500 preguntas, 500 preguntas en Firestore, guía `tools/REVENUECAT_SETUP.md`, 6/6 tests y build web OK. **Fase 4 completada.** |
+| 2026-12-26 | Fase 5 | Branding final aplicado (`Entre Dos`, `com.entredos.app` registrado en Firebase), cupo gratuito definitivo ajustado a `15` en código y Firestore `config/app`, ícono adaptativo minimalista (`assets/images/app_icon.png`) + `flutter_launcher_icons` + `flutter_native_splash` generados, **Firebase Analytics** (`AnalyticsService`) y **Firebase Crashlytics** integrados, `flutter analyze` (0), 6/6 tests y `flutter build web` OK. **Fase 5 completada.** |
 | 2026-12-24 | Diseño ilustrado | Nueva [portada y cartas](docs/entre-dos.png), seis ilustraciones de mazos, iconos de Android y web, fuentes locales y navegación adaptada al ancho disponible. Se añadió la opción de elegir un mazo al azar. |

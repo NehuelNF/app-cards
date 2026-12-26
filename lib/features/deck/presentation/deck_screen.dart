@@ -8,6 +8,7 @@ import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/services/analytics_service.dart';
 import '../../../core/services/feedback_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_buttons.dart';
@@ -91,11 +92,19 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
 
     if (currentIndex == null) {
       ref.read(feedbackServiceProvider).playCelebration();
+      ref.read(analyticsServiceProvider).logDeckCompleted(
+            widget.categoryId,
+            totalQuestions: _deck.length,
+          );
       setState(() => _isFinished = true);
       return true;
     }
 
     ref.read(feedbackServiceProvider).playSwipe();
+    ref.read(analyticsServiceProvider).logQuestionViewed(
+          widget.categoryId,
+          _deck[currentIndex].id,
+        );
     setState(() => _currentIndex = currentIndex);
 
     if (!_isFavoritesMode) {
@@ -196,6 +205,9 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
   void _toggleFavorite(String questionId, {required bool reducedMotion}) {
     final added = ref.read(favoritesProvider.notifier).toggle(questionId);
     ref.read(feedbackServiceProvider).playFavorite(added: added);
+    ref
+        .read(analyticsServiceProvider)
+        .logFavoriteToggled(questionId, added: added);
 
     if (added && !reducedMotion) {
       _heartBurstTimer?.cancel();

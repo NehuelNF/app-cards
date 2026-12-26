@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/services/analytics_service.dart';
 import '../../../core/services/subscription_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
@@ -62,7 +63,13 @@ class HomeScreen extends ConsumerWidget {
       if (confirmed != true || !context.mounted) return;
       await ref.read(settingsProvider.notifier).setAdultConfirmed(true);
     }
-    if (context.mounted) context.push(AppRoutes.deckPath(category.id));
+    if (context.mounted) {
+      ref.read(analyticsServiceProvider).logCategoryOpened(
+            category.id,
+            isPremium: category.isPremium,
+          );
+      context.push(AppRoutes.deckPath(category.id));
+    }
   }
 
   @override

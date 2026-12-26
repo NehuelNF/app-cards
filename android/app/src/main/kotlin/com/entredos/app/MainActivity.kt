@@ -1,4 +1,4 @@
-package com.appcards.app_cards
+package com.entredos.app
 
 import io.flutter.embedding.android.FlutterActivity
 
